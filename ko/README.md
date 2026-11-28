@@ -67,7 +67,7 @@ your-product/                 기존 제품 저장소(P)
 └─ .agentics/default.yaml     새 파일: 워크플로 commit 연결
 team-workflow/                새 저장소: 팀이 소유하는 Git 저장소(W)
 ├─ profile.json               P 원본과 작업 기록 위치
-├─ workflow/                  스킬 4개와 절차, 수정 가능
+├─ workflow/                  작업 스킬, 관측 보고와 절차, 수정 가능
 ├─ methodology/               채택한 핵심 원칙
 ├─ project/*.md               프로젝트 선택: 빌드, tracker, 등급, routing ...
 └─ LICENSE                    시작본 MIT 고지 보존
@@ -156,7 +156,8 @@ Agent: T-31을 만들었습니다. 등급: Large — DB 스키마·마이그레�
 
 ## 들어 있는 것
 
-- **스킬 4개:** `managing-issues`(작업 항목 생성·등급), `parallel-development`(claim과 격리된 worktree), `implementing-issues`(등급별 설계와 구현), `finishing-issues`(검증·종료·정리).
+- **관측 보고:** 사람이 재검토를 요청하면 [선택 스킬](adaptive-sdd/workflow/skills/reporting-observations/SKILL.md)로 기존 근거를 수집하고 Markdown·HTML을 생성합니다.
+- **작업 스킬 4개:** `managing-issues`(작업 항목 생성·등급), `parallel-development`(claim과 격리된 worktree), `implementing-issues`(등급별 설계와 구현), `finishing-issues`(검증·종료·정리).
 - **일반 작업용 간결 경로:** Trivial·Small 작업은 스킬 4개를 미리 모두 읽지 않고, 읽을 문서가 정해져 있고 기록이 세 개(claim, 요약, 종료)인 [절차 하나](adaptive-sdd/workflow/process/small-work.md)를 따릅니다. 필수 검증·claim·병합 권한은 Medium과 같습니다.
 - **작업 관리:** GitHub Issue·PR, 또는 저장소 밖 공유 폴더의 작업 문서. 절차는 특정 도구에 묶이지 않는 용어를 쓰고, 각 [어댑터](adaptive-sdd/workflow/tracker/)가 대응시킵니다. 다른 도구용 어댑터는 아직 없습니다.
 - **사람 판단 경계:** 범위 축소, 위임, Large 병합, 새 제품 결정은 Agent가 정하지 않고 멈춰서 묻습니다([core.md](adaptive-sdd/methodology/core.md)).

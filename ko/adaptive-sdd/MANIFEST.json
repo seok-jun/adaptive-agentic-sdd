@@ -35,7 +35,7 @@
     "workflow/process/issue-priority.md": "cebe70420902e9afeb7011a92f03b99a8ca0d5077343af1b69dba12bae79c898",
     "workflow/process/issue-writing-guide.md": "b75b45eaa0f161d265a03ec9322ff06b60e087a271dd28825d9a93817a6d622e",
     "workflow/process/module-boundaries.md": "f5ddb9d6c62df7669f0f8d307b111bd8c6c6a6e58d18ab892a1c211b9fb5ada2",
-    "workflow/process/observations.md": "1dfb41afb608c5c68c807405b5d723463ea19be71066f56845b5121f5dc1f5b9",
+    "workflow/process/observations.md": "16b79bf8393c50325cb593f051d99ebbbc22051cd95ff09ca8cf2756dc6ef9ae",
     "workflow/process/reviews/README.md": "7a0a9d7c423829820d67f309f28b9df6ce435fea84f9d84132f10a611bb1abe3",
     "workflow/process/reviews/_templates/decision.md": "3ae36ab2c82833fb02ac27dac841d964cf8abc7ab0c2d5f114faf2c23f09685d",
     "workflow/process/reviews/_templates/proposal.md": "d2d0f70a36ba276fafffe4a9a3ee6819bf229270e25146b53b95f377443a5bbd",
@@ -67,6 +67,9 @@
     "workflow/skills/managing-issues/evals/cases.json": "cf722a18c4025cbea7939a01a099a5efdf9f40777d6f9489a974c76587b78f8a",
     "workflow/skills/parallel-development/SKILL.md": "635d02253778a684b6c6005e508689768e461ce08afa28d227cff6e3c0456985",
     "workflow/skills/parallel-development/evals/cases.json": "60489c62ff1ba41f0b6f3d580902eb510d2b5a02c8bc7f19cf9acc293d9a6186",
+    "workflow/skills/reporting-observations/SKILL.md": "b2301aadc3f5efcc46e35d448abf5e21d0331abe9da0c052bb3729bc1f0d5537",
+    "workflow/skills/reporting-observations/scripts/labels.json": "cb25baf512ca4366fcc0e02b0cb51d84b0e735585c65e432ddd8102816e90dc4",
+    "workflow/skills/reporting-observations/scripts/observe.py": "809bed3a00e0f319db843e36b967a678feadbe8b1c652925a28f4d45d1e6a5c1",
     "workflow/task-guard.md": "d7b299e76538186ad3960134c203bb87fcc37daed6f0da06ba442a8306f222e4",
     "workflow/tracker/github.md": "759b7e68e4a9a354445a27aae0f0fe1b8b160fb35185cd1ba0a153d08e3f5d59",
     "workflow/tracker/local-docs.md": "d22d0b3a09b300a097f3cbccd6d6713739c67f3237932458f6fe7207b6bb6224"
