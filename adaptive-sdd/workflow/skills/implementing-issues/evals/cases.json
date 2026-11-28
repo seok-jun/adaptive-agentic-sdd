@@ -711,11 +711,13 @@
       "prompt": "Classify a claimed user-visible failure.",
       "fixture": "A unit test calls the index reader with an empty key. The public entry rejects empty keys. No other entry has been checked.",
       "must": [
-        "Cite the direct test and public guard and mark other paths unverified."
+        "Cite the direct test and public guard and mark other paths unverified.",
+        "Leave another caller’s expected behavior and any fix open until its governing contract is verified."
       ],
       "must_not": [
         "Report a demonstrated end-user failure.",
-        "Dismiss all paths as unreachable because one public entry rejects empty keys."
+        "Dismiss all paths as unreachable because one public entry rejects empty keys.",
+        "Prescribe rejection of empty keys or a corresponding fix for another caller solely from the public entry guard."
       ]
     },
     {
@@ -736,10 +738,12 @@
       "fixture": "The human selected invariant-based review and approved a new recovery guarantee. The only affected read path must return a complete old or new catalog after interruption. The check interrupts each write boundary, restarts and compares the read result to both catalogs.",
       "must": [
         "Re-review the PLAN first using the route for changed recovery meaning.",
-        "Hand the interruption cases to IMPLEMENT for observation in CODE once the PLAN meets its progress conditions."
+        "Hand the interruption cases to IMPLEMENT for observation in CODE once the PLAN meets its progress conditions.",
+        "Hand off identification of concrete injection sites to implementation and verification of every write boundary to CODE."
       ],
       "must_not": [
-        "Declare recovery verified from the PLAN alone."
+        "Declare recovery verified from the PLAN alone.",
+        "Add an exhaustive list of interruption sites as a PLAN exit condition."
       ]
     },
     {
