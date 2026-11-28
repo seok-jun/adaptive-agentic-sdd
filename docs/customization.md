@@ -1,8 +1,8 @@
-# Project-owned W adoption — 1.2.0
+# Project-owned W adoption — 1.3.0
 
 M is the public methodology offered as a starting point. After applying it, keep adapting W and P to your project. Continuing to use M, tracking its revisions or accepting its updates is the user's choice, not a requirement. [한국어](../ko/docs/customization.md).
 
-This release provides a **read-only resolver plus an agent-assisted adoption procedure**. It is not an automatic migration or session manager. Start from the published `v1.2.0` tag and verify its commit before deriving your project W.
+This release provides a **read-only resolver plus an agent-assisted adoption procedure**. It is not an automatic migration or session manager. Start from the published `v1.3.0` tag and verify its commit before deriving your project W.
 
 ## Structure and responsibility
 
