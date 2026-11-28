@@ -38,6 +38,16 @@ CLOSING_REFERENCE = ("PR에 이 Issue의 closing reference(`Closes #{issue-numbe
                      "PR 본문에 `Closes #{issue-number}`를 넣는다.")
 
 
+def without_domain_map_branch(text):
+    # Historical hashes cover the default procedure. Exclude exactly the reviewed addition.
+    paragraphs = text.split('\n\n')
+    matches = [i for i, paragraph in enumerate(paragraphs)
+               if hashlib.sha256(paragraph.encode()).hexdigest() == '389977e05ca79941f2f617c03800b7c82b43922551d644faa93f84da9f9c46e9']
+    assert len(matches) == 1
+    del paragraphs[matches[0]]
+    return '\n\n'.join(paragraphs)
+
+
 def without_closing_reference_wording(text):
     """Reverting exactly the preview.6 closing-reference sentence must reproduce the pinned guard."""
     new, old = CLOSING_REFERENCE
@@ -121,6 +131,7 @@ class SelectiveReadingTests(unittest.TestCase):
             if path == 'workflow/process/verification.md':
                 text = without_review_profile_dispatch(without_human_judgment_clarification(text))
             if path == 'workflow/process/sdd/completion.md':
+                text = without_domain_map_branch(text)
                 text = without_closing_reference_wording(text)
             self.assertEqual(hashlib.sha256(historical_paths(text).encode("utf-8")).hexdigest(), digest)
         packet = (BUNDLE / 'workflow/skills/_shared/execution-packets.md').read_text(encoding='utf-8')
@@ -157,7 +168,10 @@ class SelectiveReadingTests(unittest.TestCase):
             self.assertEqual(set(current), set(names))
             for name in names:
                 all_sections.append(name)
-                digest = hashlib.sha256(normalize(current[name]).encode()).hexdigest()
+                section = current[name]
+                if owner == 'completion' and name == 'business 문서 갱신':
+                    section = without_domain_map_branch(section)
+                digest = hashlib.sha256(normalize(section).encode()).hexdigest()
                 self.assertEqual(digest, mapping['section_sha256'][name], name)
         self.assertEqual(len(all_sections), len(set(all_sections)))
 

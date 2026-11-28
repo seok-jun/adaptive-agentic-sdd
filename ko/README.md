@@ -54,6 +54,8 @@ https://github.com/seok-jun/adaptive-agentic-sdd/blob/v1.1.0/ko/docs/customizati
 이 프로젝트에 Adaptive SDD를 적용하도록 도와줘. 파일을 쓰기 전에 매번 물어봐.
 ```
 
+위 명령은 정식판 **v1.1.0** 가이드를 사용합니다. PR #20~#22의 [설계 리뷰 규칙·채택 예시·측정 원칙](https://github.com/seok-jun/adaptive-agentic-sdd/compare/v1.1.0...83fbe8b79b610a204a9b556ed4fea6fece3d91a6)은 링크한 main revision에 반영되어 있으며 v1.1.0에는 포함되지 않습니다.
+
 Agent가 [적용 가이드](docs/customization.md)를 따라 함께 설정합니다. Agent 지원 구성이며 무인 설치기가 아닙니다. Python 3.8+와 Git 2.36+가 필요합니다.
 
 **2. 설치 후 구조.** 제품 저장소에는 세 줄짜리 파일 하나만 추가됩니다. 워크플로 자체(스킬, 절차, 프로젝트 선택을 담은 Markdown 파일 수십 개)는 팀이 소유하고 수정하는 별도 저장소에 둡니다. 아래에서 P는 제품 저장소, W는 워크플로 저장소입니다.
