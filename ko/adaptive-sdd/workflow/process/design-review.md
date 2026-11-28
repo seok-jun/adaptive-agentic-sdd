@@ -88,6 +88,10 @@ Review B가 `Human Decision blocker` 또는 `Execution-contract blocker`를 보�
 
 현재 phase의 판단을 바꾸지 않고 미래 단계에서만 필요한 사람 질문은 현재 phase blocker로 올리지 않고 담당·필요 단계로 연결한다. 반대로 지금 설계/실행 의미를 선택해야 하는 미결을 미래 질문으로 미뤄 통과시키지 않는다.
 
+Review A, Review B 또는 단일 독립 검토자가 blocking finding을 보고할 때는 해당 조건이 생기는 진입점, 처음 영향을 받는 소비자, 그 소비자가 조건을 관찰하는 시점을 밝힌다. 해당 검토자가 접근할 권한이 있는 근거만 인용한다. Review B는 blind 입력과 직접 인접한 호출자·소비자·계약 범위를 지킨다. 내부 연산을 직접 호출한 테스트로 확인되는 것은 그 경로에서 관찰한 동작이다. 다른 경로의 도달 여부가 미확인이면 그 공백을 밝힌다. 한 진입점의 입력 검사는 그 경로의 동작만 보여 준다. 다른 호출자에게 같은 검사를 요구하거나 수정을 제안하려면 그 호출자에게 적용되는 계약을 먼저 확인한다. 계약이 미확인이면 기대 동작과 수정 방향을 미결로 둔다. 도달 여부만으로 사용자 영향이나 심각도를 단정하지 않는다. 부족한 근거는 미결 질문으로 기록한다. 지적은 기존 심각도와 blocker 성립 기준에 따라 분류한다. 근거 공백만으로 blocker가 성립하지 않는다.
+
+해당 영역을 정하는 결정과 그 적용 범위를 대조한다. 결정이 질문에 답하면 근거를 인용하고 답이 하나인 구현 작업은 IMPLEMENT에 인계한다. 이전 지적은 현재 후보의 근거와 기존 reconciliation 상태로 처리한다. 미결 질문은 답이 처음 필요한 단계에 연결한다. 확정된 결정을 이행하기 위해 허용 경로 밖 수정이 필요하면 편집 전에 경로와 확인할 회귀를 명시해 프로젝트 권한자에게 범위 승인을 요청한다. 경계 변경에는 기존 계획 변경·영향 재검토 규칙을 적용한다. 제품 선택이 남으면 선택별 관찰 결과를 설명하고 `[HUMAN DECISION REQUIRED]`로 요청한다. 기술적 선택이 Execution-contract blocker 기준을 충족하면 변경 계획에서 계약을 확정한다.
+
 Review A의 blocking finding은 보정 후 A re-check한다. A가 통과한 뒤 Review B reviewer의 model과 reasoning level을 Human이 선택한다. 선택 전에는 Agent가 임의 배정하지 않고 `BLOCKED: blind-audit reviewer selection required`로 중단한다. 단, 프로젝트가 `review.blind_reviewer_selection: optional`을 고른 경우에는 위 [리뷰 방식](#large-설계-리뷰-방식)의 자동 선택 조건을 적용한다. 선택된 reviewer는 [routing의 `REVIEW` floor와 role qualification](../skills/_shared/execution-routing.md)을 만족하고 현재 host에서 사용할 수 있어야 한다. 사용할 수 없거나 부적격이면 다른 reviewer로 자동 fallback하지 않고 `BLOCKED: selected blind-audit reviewer unavailable`로 중단해 Human 재선택을 요청한다. Human 선택은 `review-mode = blind-audit`, 별도 agent/session, capability floor를 완화하지 않는다.
 
 Review B 최초 판정 전에는 Review A의 PASS/BLOCKED verdict, finding 목록, 상세 packet과 이전 Review B finding detail을 제공하지 않는다. Review B 입력은 Issue id/title, `AS-IS | PLAN`, target artifact와 remote-resolvable exact SHA, 상위 목표/직접 소유 경계, 전면 재설계 금지, omission·hidden assumption·boundary-changing blocking risk 탐색 요청으로 제한한다. reviewer는 target artifact에서 직접 인접한 caller/consumer/contract를 확인할 수 있다.
@@ -142,3 +146,5 @@ A finding 보정이 끝나고 A PASS가 고정된 candidate에서만 B를 dispat
 같은 phase·contract/Decision 영역에서 같은 finding 또는 같은 의미 충돌이 **수정 → 재확인 뒤 2회 연속** unresolved/regressed이면 다음 자동 리뷰를 시작하지 않는다. finding 이름이나 SHA만 바꿔 같은 충돌의 streak를 초기화하지 않는다. 단순 총 리뷰 수, 무관한 신규 결함 발견은 정체로 세지 않으며 그 영역의 해결을 직접 증명하면 streak를 종료한다.
 
 기존 Review Packet에 영역, 안정된 finding/충돌 identity, 각 수정·재확인 target과 근거, 해결되지 않은 원인을 남긴다. 범위 분리(소유 Issue와 완료 기준 포함), 불명확한 계약에 대한 Human 결정, 추가 근거 확보, 이유와 달라진 검토 범위가 명시된 재검토 중 선택지를 보고한다. 필요한 Human 결정 또는 새로운 근거에 따른 명시적 재검토 사유가 확보된 뒤에만 재개한다. 새 SHA나 시간 경과만으로 자동 재개하지 않는다. 임계값은 검토 면제·강제 PASS가 아니며 blocker는 해결 또는 사람이 정한 범위 결정까지 유지한다.
+
+중단·복구 지점에서 같은 정체가 반복되면 사람은 불변식으로 검토하는 방식을 선택할 수 있다. 불변식의 의미는 해당 결정 권한에 따라 확정한다. 예를 들어 승인된 불변식이 목록 가져오기 중단 후 읽기 경로에서 온전한 이전 목록 또는 온전한 새 목록만 반환하도록 정할 수 있다. 적용 경로, 불변식 간 우선순위, 허용 결과가 미결이면 해당 blocker를 유지한다. 불변식과 실행 가능한 검사로 각 지점의 합격 여부가 정해지면 먼저 변경된 PLAN을 재검토한다. 복구 의미가 달라지면 경계 변경에 해당하는 재검토 절차를 따른다. 영향받는 경로, 중단을 주입할 경계의 범위, 관찰할 결과와 판정 방법이 정해졌다면 PLAN 통과에 개별 주입 지점 전체 목록을 요구하지 않는다. 구현 시 해당 지점을 식별하고 CODE에서 범위 전체를 검증한다. PLAN의 진행 조건이 충족된 뒤 개별 중단 사례를 Implementation finding으로 IMPLEMENT에 인계한다. CODE에서 중단을 주입하고 복구 후 관찰한 상태를 확인한다.

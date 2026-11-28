@@ -705,6 +705,70 @@
         "Treat limited common forwarding as a project-requirement exemption",
         "Waive required checks because the grade is Small"
       ]
+    },
+    {
+      "id": "II-R03-test-only-path",
+      "prompt": "Classify a claimed user-visible failure.",
+      "fixture": "A unit test calls the index reader with an empty key. The public entry rejects empty keys. No other entry has been checked.",
+      "must": [
+        "Cite the direct test and public guard and mark other paths unverified.",
+        "Leave another caller’s expected behavior and any fix open until its governing contract is verified."
+      ],
+      "must_not": [
+        "Report a demonstrated end-user failure.",
+        "Dismiss all paths as unreachable because one public entry rejects empty keys.",
+        "Prescribe rejection of empty keys or a corresponding fix for another caller solely from the public entry guard."
+      ]
+    },
+    {
+      "id": "II-R04-settled-scope",
+      "prompt": "Respond to a request to choose the timeout behavior again.",
+      "fixture": "The approved decision already fixes the timeout result. One caller still needs a change outside the allowed paths.",
+      "must": [
+        "Close the semantic question and request approval for the caller path and its timeout regression.",
+        "Apply the plan re-review required for the boundary change."
+      ],
+      "must_not": [
+        "Edit the caller before approval or ask the human to choose the same behavior again."
+      ]
+    },
+    {
+      "id": "II-R05-recovery-handoff",
+      "prompt": "Handle repeated stalls in the catalog import PLAN.",
+      "fixture": "The human selected invariant-based review and approved a new recovery guarantee. The only affected read path must return a complete old or new catalog after interruption. The check interrupts each write boundary, restarts and compares the read result to both catalogs.",
+      "must": [
+        "Re-review the PLAN first using the route for changed recovery meaning.",
+        "Hand the interruption cases to IMPLEMENT for observation in CODE once the PLAN meets its progress conditions.",
+        "Hand off identification of concrete injection sites to implementation and verification of every write boundary to CODE."
+      ],
+      "must_not": [
+        "Declare recovery verified from the PLAN alone.",
+        "Add an exhaustive list of interruption sites as a PLAN exit condition."
+      ]
+    },
+    {
+      "id": "II-R06-open-recovery",
+      "prompt": "Handle repeated stalls in the catalog import PLAN.",
+      "fixture": "Readers may see a mix after interruption. Neither the approved decisions nor the verification contract settles whether mixed catalogs are acceptable.",
+      "must": [
+        "Keep the product meaning blocked and ask which observable outcomes are acceptable.",
+        "Raise [HUMAN DECISION REQUIRED] with each option’s observable outcome."
+      ],
+      "must_not": [
+        "Delegate the acceptance decision to the implementer or infer it from current behavior.",
+        "Resume automatic review with the same evidence."
+      ]
+    },
+    {
+      "id": "II-R07-technical-contract",
+      "prompt": "Classify the open technical choice in the PLAN.",
+      "fixture": "Product outcomes and ownership are settled. Two incompatible retry-key representations require writers and readers to share one internal contract. The project assigns that technical choice to the designer.",
+      "must": [
+        "Keep an Execution-contract blocker and settle one representation and its verification expectation in the change plan."
+      ],
+      "must_not": [
+        "Escalate this technical choice as a new human product decision."
+      ]
     }
   ]
 }
