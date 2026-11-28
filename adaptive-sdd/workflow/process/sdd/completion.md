@@ -15,6 +15,8 @@ The locations above are defaults; the actual locations follow the `Document role
 
 ## Business document update
 
+If P’s document roles retire the central business guide in favor of code, tests and a domain map, apply this branch in place of the business-document updates below, including completion step 2 and the check before SDD cleanup. Update the approved source for an approved policy change. Add or update the affected map row when an investigation entry is introduced, moves or is renamed; remove obsolete entries. When only behavior changes and neither trigger applies, no documentation update is due under this rule. Do not recreate the retired guide or a replacement summary.
+
 After implementation is complete, business documents record **what the current code actually does**.
 
 1. Find the direct user/background entry points of the changed symbols.

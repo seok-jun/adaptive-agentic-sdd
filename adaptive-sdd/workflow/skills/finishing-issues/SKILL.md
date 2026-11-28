@@ -17,7 +17,7 @@ Closing an Epic management document checks the evidence that the overall goal wa
 
 If you cannot confirm that `## Always-applied hard guard` in `P/AGENTS.md` was applied in the same run, read that section first. Reuse inputs and verification results that were checked in the implementation phase and have not changed. For queries and updates, apply the `Input reuse and queries` section of `implementing-issues`, and do not read that whole skill again.
 
-The required inputs are the current Issue body and labels; the current diff; the closing order and SUMMARY contract in `W/process/sdd/completion.md` and `W/process/sdd/issue.md` (and `W/process/sdd/grade.md` if the grade is decided again); and the permissions, paths and verification in P's application declaration. If there is a PR, read the needed PR and CI metadata; if the execution behavior changed, read the directly related business documents.
+The required inputs are the current Issue body and labels; the current diff; the closing order and SUMMARY contract in `W/process/sdd/completion.md` and `W/process/sdd/issue.md` (and `W/process/sdd/grade.md` if the grade is decided again); and the permissions, paths and verification in P's application declaration. If there is a PR, read the needed PR and CI metadata; choose the relevant product sources using P’s document roles and step 2 below.
 
 In the order below, read **only the relevant section** of each needed source.
 
@@ -51,6 +51,8 @@ Also check the implementation context switch evidence and the substitution limit
 Check the human-facing change documents and the PR and completion summary below against `Visual writing of human-facing documents` in `agent-instruction-policy.md`, in the same self-review or required review. Do not create gates such as additional approval, review rounds or a number of diagrams, and keep simple explanations short.
 
 ### 2. Synchronize business documents
+
+If P retired its central business guide, use the [domain-map branch](../../process/sdd/completion.md#business-document-update) even for a moved symbol with unchanged behavior. Apply the same path permissions and lane-conflict check to the affected source or map. Later references to document synchronization use the branch selected here. For projects that maintain business documents, the following rule applies.
 
 Only if the execution behavior changed, check the directly affected business rules and topics of P. Check the actual behavior with the **final code** instead of the descriptions in the Issue or SDD, and update only the existing rules that changed.
 

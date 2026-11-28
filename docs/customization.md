@@ -143,7 +143,7 @@ A project with several entry points can keep a short map alongside its product s
 | A star is missing from search results | `catalog/search.py`, `find_stars` | Does the result already omit the star before the display receives it? |
 | Search finds the star, but the chart is blank | `chart/render.py`, `draw_star` | Does the renderer receive the selected coordinates? |
 
-Use real paths and symbols verified in P when adapting the example. Start at a supplied stack frame or symbol when it is more precise. If no row fits, search the relevant module. The map directs the first read; consult current code for behavior and P's approved sources for requirements and authority. A project that maintains a central domain guide can link to it.
+Use real paths and symbols verified in P when adapting the example. Start at a supplied stack frame or symbol when it is more precise. If no row fits, search the relevant module. The map directs the first read; consult current code for behavior and P's approved sources for requirements and authority. A project that maintains a central domain guide can link to it. If P has retired that guide, use the [completion rule](../adaptive-sdd/workflow/process/sdd/completion.md#business-document-update) when closing work: update the approved source for an approved policy change and the affected map row for a new, moved, renamed or removed investigation entry. If neither changed, leave both alone.
 
 ### Send a new file’s text once when Small work already needs a CODE review
 

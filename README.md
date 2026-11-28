@@ -52,6 +52,8 @@ Read https://github.com/seok-jun/adaptive-agentic-sdd/blob/v1.1.0/docs/customiza
 and help me adopt Adaptive SDD for this project. Ask me before each write.
 ```
 
+The prompt above uses the stable **v1.1.0** guide. The [review rules, adoption examples and measurement guidance on main](https://github.com/seok-jun/adaptive-agentic-sdd/compare/v1.1.0...83fbe8b79b610a204a9b556ed4fea6fece3d91a6) from PRs #20–#22 are available at the linked revision and are outside that release.
+
 The agent walks you through the [adoption guide](docs/customization.md). It is agent-assisted setup, not an unattended installer. Requires Python 3.8+ and Git 2.36+.
 
 **2. What you end up with.** Your product repository gains one three-line file. The workflow itself, a few dozen Markdown files of skills, procedures and project choices, lives in a separate repository your team owns and edits. Below, P is the product repository and W the workflow repository.

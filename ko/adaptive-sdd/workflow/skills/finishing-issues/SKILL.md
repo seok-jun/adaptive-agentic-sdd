@@ -17,7 +17,7 @@ Epic 관리 문서의 종료는 `managing-issues`의 `Epic 조율`에서 전체 
 
 같은 실행(run)에서 `P/AGENTS.md`의 `## 항상 적용 hard guard`가 적용됐다고 확인할 수 없으면 그 절부터 읽는다. 구현 단계에서 확인했고 바뀌지 않은 입력·검증 결과는 다시 쓴다. 조회·갱신은 `implementing-issues`의 `입력 재사용과 조회` 절을 적용하며 그 스킬 전체를 다시 읽지 않는다.
 
-필수 입력은 현재 Issue 본문·라벨, 현재 diff, `W/process/sdd/completion.md`·`W/process/sdd/issue.md`의 종료 순서·SUMMARY 계약(등급을 다시 판정하면 `W/process/sdd/grade.md`), P 적용 선언의 권한·경로·검증이다. PR이 있으면 필요한 PR·CI 메타데이터를, 실행 동작이 바뀌었으면 직접 관련된 business 문서를 읽는다.
+필수 입력은 현재 Issue 본문·라벨, 현재 diff, `W/process/sdd/completion.md`·`W/process/sdd/issue.md`의 종료 순서·SUMMARY 계약(등급을 다시 판정하면 `W/process/sdd/grade.md`), P 적용 선언의 권한·경로·검증이다. PR이 있으면 필요한 PR·CI 메타데이터를, P의 문서 역할과 아래 2단계에 따라 관련 제품 원본을 확인한다.
 
 아래 순서에서 필요한 원본의 **해당 절만** 읽는다.
 
@@ -51,6 +51,8 @@ Epic 관리 문서의 종료는 `managing-issues`의 `Epic 조율`에서 전체 
 사람용 변경 문서와 아래 PR·완료 요약은 `agent-instruction-policy.md`의 `사람용 문서의 시각적 작성`을 같은 자체·필수 리뷰에서 확인한다. 추가 승인·리뷰 회차·그림 개수 같은 관문을 만들지 않고 단순한 설명은 짧게 둔다.
 
 ### 2. Synchronize business documents
+
+P가 중앙 business 문서를 폐지했다면 동작 변경 없이 심벌만 이동한 경우에도 [도메인 지도 종료 기준](../../process/sdd/completion.md#business-문서-갱신)을 따른다. 해당 원본이나 지도에도 같은 수정 권한과 lane 충돌 검사를 적용한다. 이후 단계에서 말하는 문서 동기화는 여기서 선택한 분기를 가리킨다. business 문서를 유지하는 프로젝트에는 다음 기준을 적용한다.
 
 실행 동작이 바뀐 경우에만 직접 영향을 받는 P의 business 규칙·주제를 확인한다. Issue·SDD의 설명 대신 **최종 코드**로 실제 동작을 확인하고, 바뀐 기존 규칙만 갱신한다.
 
