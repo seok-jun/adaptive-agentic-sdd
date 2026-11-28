@@ -32,3 +32,22 @@ Collect accepts multiple exports, deduplicates identical attempt IDs and rejects
 ## Next judgment
 
 Use the source index to check earlier dispositions, recurring problems and evidence for each proposed action. Apply the locally adopted methodology's “Using observations for the next judgment” procedure. Present keep support, adjust within scope, separate change candidate or insufficient data with its owner, evidence and limitations. Counts alone cannot establish a cause. Reuse a prior disposition when its evidence, rules and dependencies still hold. Creating or publishing a candidate follows the project's existing authority and confirmation rules. A reporting request alone authorizes neither policy changes nor external publication.
+
+## Explore the dashboard
+
+Revision, stage, scope and task filters apply to every tab. Select an attempt count in the overview to inspect evidence. Count a unique problem once per detection stage and once overall for origin, marking conflicting evidence. Expand recurring problems to inspect individual detections and confirmed resolutions. Only explicitly classified patterns are grouped across tasks. In a retry chain, predecessors outside the filter are marked as context. Filters do not restrict access to embedded data; sharing requires permission for the entire snapshot.
+
+Supply these optional fields only from direct evidence. Identifiers use the same alias rules.
+
+| Field | Meaning |
+| --- | --- |
+| retry_of, rework_of, retry_reason | Immediate predecessor attempt ID, attempt ID that triggered rework, and reason alias respectively. Link within the same task and scope. Repeated stages or a pass following a failure do not establish a link. |
+| findings[].pattern | A consistently defined problem category across tasks. Retain problem for each task-specific finding. |
+| resolves | Array of references with attempt and problem identifying the detection. Include only on evidenced resolution; the current attempt's source is its evidence. |
+| case_id | A shared case alias on the **initial assessment** of equivalent inputs, criteria and measurement conditions. Omit when equivalence is unknown. Retries are excluded from revision comparisons. |
+| request_type, model, support, change_ref | Request type, model with consistent provenance, applied support, and revision change evidence alias. |
+| cost_microusd | Nonnegative integer millionths of one US dollar reported for this attempt. Aggregate only consistent billing definitions. Keep estimates and billed charges separate. |
+
+Leave both revisions in the filter to compare matched cases within the same task, stage and scope. Only a unique confirmed result on each side yields a change. A difference alone cannot establish a methodology effect. Markdown is a frozen summary; the offline HTML provides filtering and tracing.
+
+To reproduce the example, use the [synthetic input](examples/analysis.json) as selected.json in the collect command above. Filter to r1 and verify, then expand the predecessors of run-04 in Retries.

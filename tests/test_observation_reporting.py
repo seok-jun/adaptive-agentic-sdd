@@ -56,3 +56,16 @@ class ObservationReports(unittest.TestCase):
             out.write_bytes(b"original")
             self.assertNotEqual(self.invoke(ROOT, "collect", "-", "--output", str(out), rows=[]).returncode, 0)
             self.assertEqual(out.read_bytes(), b"original")
+
+    def test_predecessors_and_resolutions(self):
+        retry = dict(ATTEMPT, id="run-b", retry_of="run-a", retry_reason="gap",
+                     resolves=[{"attempt": "run-a", "problem": "gap"}])
+        def collect(rows):
+            return self.invoke(ROOT, "collect", "-", rows=rows)
+        self.assertEqual(collect([retry, ATTEMPT]).returncode, 0)
+        self.assertEqual(collect([retry]).returncode, 0)  # partial export
+        for rows in ([retry, dict(ATTEMPT, rework_of="run-b")],
+                     [dict(retry, task="item-b"), ATTEMPT],
+                     [dict(retry, resolves=[{"attempt": "run-a", "problem": "other"}]), ATTEMPT],
+                     [dict(ATTEMPT, cost_microusd=-1)]):
+            self.assertNotEqual(collect(rows).returncode, 0)

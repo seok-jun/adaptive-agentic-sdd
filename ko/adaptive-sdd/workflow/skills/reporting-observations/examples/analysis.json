@@ -1,0 +1,229 @@
+[
+  {
+    "id": "run-01",
+    "source": "ref-01",
+    "task": "task-alpha",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "review",
+    "result": "failed",
+    "change_ref": "change-r1",
+    "case_id": "boundary",
+    "elapsed_ms": 4200,
+    "total_tokens": 830,
+    "request_type": "review",
+    "findings": [
+      {
+        "problem": "gap-a",
+        "origin": "plan",
+        "basis": "ref-plan",
+        "pattern": "boundary-gap"
+      }
+    ]
+  },
+  {
+    "id": "run-02",
+    "source": "ref-02",
+    "task": "task-alpha",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "verify",
+    "result": "failed",
+    "change_ref": "change-r1",
+    "elapsed_ms": 1800,
+    "retry_reason": "missing-check",
+    "rework_of": "run-01",
+    "findings": [
+      {
+        "problem": "gap-a",
+        "origin": "plan",
+        "basis": "ref-plan",
+        "pattern": "boundary-gap"
+      }
+    ]
+  },
+  {
+    "id": "run-03",
+    "source": "ref-03",
+    "task": "task-alpha",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "verify",
+    "result": "failed",
+    "change_ref": "change-r1",
+    "retry_of": "run-02",
+    "retry_reason": "partial-fix",
+    "findings": [
+      {
+        "problem": "gap-a",
+        "origin": "plan",
+        "basis": "ref-plan",
+        "pattern": "boundary-gap"
+      }
+    ]
+  },
+  {
+    "id": "run-04",
+    "source": "ref-04",
+    "task": "task-alpha",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "verify",
+    "result": "passed",
+    "change_ref": "change-r1",
+    "retry_of": "run-03",
+    "rework_of": "run-03",
+    "retry_reason": "test-fix",
+    "resolves": [
+      {
+        "attempt": "run-01",
+        "problem": "gap-a"
+      }
+    ],
+    "elapsed_ms": 2100,
+    "total_tokens": 0
+  },
+  {
+    "id": "run-05",
+    "source": "ref-05",
+    "task": "task-beta",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "review",
+    "result": "failed",
+    "change_ref": "change-r1",
+    "case_id": "negative",
+    "findings": [
+      {
+        "problem": "gap-b",
+        "origin": "design",
+        "basis": "ref-design",
+        "pattern": "boundary-gap"
+      }
+    ],
+    "elapsed_ms": 3500
+  },
+  {
+    "id": "run-06",
+    "source": "ref-06",
+    "task": "task-beta",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "audit",
+    "result": "failed",
+    "change_ref": "change-r1",
+    "findings": [
+      {
+        "problem": "gap-b",
+        "origin": "plan",
+        "basis": "ref-scope",
+        "pattern": "boundary-gap"
+      }
+    ]
+  },
+  {
+    "id": "run-07",
+    "source": "ref-07",
+    "task": "task-beta",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "audit",
+    "result": "passed",
+    "change_ref": "change-r1",
+    "retry_of": "run-06",
+    "resolves": [
+      {
+        "attempt": "run-06",
+        "problem": "gap-b"
+      }
+    ],
+    "total_tokens": 480
+  },
+  {
+    "id": "run-08",
+    "source": "ref-08",
+    "task": "task-gamma",
+    "revision": "r1",
+    "scope": "synthetic",
+    "stage": "verify",
+    "result": "unconfirmed",
+    "change_ref": "change-r1",
+    "case_id": "expiry",
+    "findings": [
+      {
+        "problem": "missing-proof",
+        "pattern": "evidence-gap"
+      }
+    ]
+  },
+  {
+    "id": "run-09",
+    "source": "ref-09",
+    "task": "task-alpha",
+    "revision": "r2",
+    "scope": "synthetic",
+    "stage": "review",
+    "result": "passed",
+    "change_ref": "change-r2",
+    "case_id": "boundary",
+    "elapsed_ms": 3800,
+    "total_tokens": 710,
+    "support": "criteria-check",
+    "request_type": "review",
+    "model": "model-A",
+    "cost_microusd": 2300
+  },
+  {
+    "id": "run-10",
+    "source": "ref-10",
+    "task": "task-beta",
+    "revision": "r2",
+    "scope": "synthetic",
+    "stage": "review",
+    "result": "failed",
+    "change_ref": "change-r2",
+    "case_id": "negative",
+    "findings": [
+      {
+        "problem": "gap-c",
+        "origin": "design",
+        "basis": "ref-spec",
+        "pattern": "boundary-gap"
+      }
+    ],
+    "support": "criteria-check",
+    "request_type": "review",
+    "model": "model-A",
+    "cost_microusd": 1750
+  },
+  {
+    "id": "run-11",
+    "source": "ref-11",
+    "task": "task-beta",
+    "revision": "r2",
+    "scope": "synthetic",
+    "stage": "verify",
+    "result": "passed",
+    "change_ref": "change-r2",
+    "retry_of": "run-10",
+    "rework_of": "run-10",
+    "resolves": [
+      {
+        "attempt": "run-10",
+        "problem": "gap-c"
+      }
+    ]
+  },
+  {
+    "id": "run-12",
+    "source": "ref-12",
+    "task": "task-gamma",
+    "revision": "r2",
+    "scope": "synthetic",
+    "stage": "verify",
+    "result": "passed",
+    "change_ref": "change-r2",
+    "case_id": "expiry",
+    "total_tokens": 260
+  }
+]

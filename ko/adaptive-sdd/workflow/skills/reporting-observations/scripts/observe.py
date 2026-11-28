@@ -10,7 +10,8 @@ from pathlib import Path
 
 KEYS = {"id", "task", "source", "revision", "stage", "scope", "result"}
 ALIAS = re.compile(r"[A-Za-z0-9][A-Za-z0-9.-]{0,79}")
-COUNTERS = {"elapsed_ms", "total_tokens"}
+COUNTERS = {"elapsed_ms", "total_tokens", "cost_microusd"}
+OPTIONAL = {"retry_of", "case_id", "request_type", "support", "model", "change_ref", "rework_of", "retry_reason"}
 RESULTS = {"passed", "failed", "unconfirmed"}
 
 def unique_keys(pairs):
@@ -30,9 +31,9 @@ def collect(paths):
         if not isinstance(rows, list):
             raise ValueError("expected a JSON array")
         for number, row in enumerate(rows, 1):
-            if not isinstance(row, dict) or not KEYS <= row.keys() <= KEYS | COUNTERS | {"findings"}:
+            if not isinstance(row, dict) or not KEYS <= row.keys() <= KEYS | COUNTERS | OPTIONAL | {"findings", "resolves"}:
                 raise ValueError(f"row {number}: missing or unexpected field")
-            for key in KEYS:
+            for key in KEYS | (OPTIONAL & row.keys()):
                 if not isinstance(row[key], str) or not ALIAS.fullmatch(row[key]):
                     raise ValueError(f"row {number}: invalid {key} alias")
             if row["scope"] not in {"ordinary", "partial", "replay", "synthetic"}:
@@ -48,13 +49,54 @@ def collect(paths):
                     raise ValueError(f"row {number}: findings must be an array")
                 for finding in findings:
                     if (not isinstance(finding, dict)
-                            or not {"problem"} <= finding.keys() <= {"problem", "origin", "basis"}
+                            or not {"problem"} <= finding.keys() <= {"problem", "origin", "basis", "pattern"}
                             or ("origin" in finding) != ("basis" in finding)
                             or not all(isinstance(v, str) and ALIAS.fullmatch(v) for v in finding.values())):
                         raise ValueError(f"row {number}: invalid finding or missing origin basis")
+            if "retry_reason" in row and not ("retry_of" in row or "rework_of" in row):
+                raise ValueError(f"row {number}: reason requires a retry or rework reference")
+            if "resolves" in row:
+                links = row["resolves"]
+                if not isinstance(links, list) or any(
+                    not isinstance(link, dict) or link.keys() != {"attempt", "problem"}
+                    or not all(isinstance(v, str) and ALIAS.fullmatch(v) for v in link.values())
+                    for link in links
+                ):
+                    raise ValueError(f"row {number}: invalid resolution reference")
             previous = events.setdefault(row["id"], row)
             if previous != row:
                 raise ValueError(f"row {number}: conflicting attempt ID")
+    for row in events.values():
+        for link in row.get("resolves", []):
+            target = events.get(link["attempt"])
+            if target and (row["scope"] != target["scope"] or row["task"] != target["task"]
+                           or link["problem"] not in {f["problem"] for f in target.get("findings", [])}):
+                raise ValueError("resolution target does not match finding")
+        for relation in ("retry_of", "rework_of"):
+            target = events.get(row.get(relation))
+            if target and (target["task"] != row["task"] or target["scope"] != row["scope"] or target is row):
+                raise ValueError(f"invalid {relation} link")
+    # A retry and a rework link both point backwards, including when combined.
+    checked = set()
+    for start in events:
+        visiting = set()
+        pending = [(start, False)]
+        while pending:
+            key, leaving = pending.pop()
+            if key in checked:
+                continue
+            if leaving:
+                visiting.remove(key)
+                checked.add(key)
+                continue
+            if key in visiting:
+                raise ValueError("cyclic predecessor link")
+            visiting.add(key)
+            pending.append((key, True))
+            for link in ("retry_of", "rework_of"):
+                parent = events[key].get(link)
+                if parent in events:
+                    pending.append((parent, False))
     return [events[key] for key in sorted(events)]
 
 
@@ -121,15 +163,15 @@ def report(events, fmt, words):
     scope = f"{words['attempts']}: {len(events)} · {words['tasks']}: {len({row['task'] for row in events})}"
     if fmt == "markdown":
         return f"# {words['title']}\n\n{scope}\n\n{words['digest_label']}: `{digest}`\n\n{words['note']}\n\n{summary}\n\n## {words['index']}\n\n{refs}\n{problems}"
-    return f"""<!doctype html>
-<html lang="{words['lang']}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{words['title']}</title><style>
-body{{font:1rem/1.5 system-ui;color:#162e35;max-width:80rem;margin:2rem auto;padding:0 1rem}}
-section{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:.55rem;border-bottom:1px solid #ccc}}
-th{{background:#e4f1ed}}code{{overflow-wrap:anywhere}}</style><main>
-<h1>{words['title']}</h1><p>{scope}</p><p>{words['digest_label']}: <code>{digest}</code></p><p>{words['note']}</p>
-<section>{summary}</section><h2>{words['index']}</h2><section>{refs}</section>{problems}</main></html>
-"""
+    template = Path(__file__).with_name("dashboard.html").read_text(encoding="utf-8")
+    # Encode counters as decimal strings so JavaScript preserves integer precision.
+    dashboard_rows = [dict(row, **{k: str(row[k]) for k in COUNTERS & row.keys()}) for row in events]
+    payload = json.dumps({"events": dashboard_rows, "words": words}, ensure_ascii=False).replace("<", "\\u003c")
+    values = {"LANG": words["lang"], "TITLE": html.escape(words["title"]),
+              "DIGEST_LABEL": html.escape(words["digest_label"]), "DIGEST": digest,
+              "STATIC": summary + refs + problems, "PAYLOAD": payload}
+    return re.sub(r"@@([A-Z_]+)@@", lambda match: values[match[1]], template)
+
 
 
 def main():
