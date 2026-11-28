@@ -1,9 +1,9 @@
 {
   "files": {
     "LICENSE": "0a391a75feaf1f8ab510cb40e31b0f537237d3660fe042d352fcf02e1c2cbf74",
-    "methodology/adaptation.md": "e5828ebf5520a402f89485c969739862533a0a6127f6b856e31e0a6044865275",
+    "methodology/adaptation.md": "05d673ea0796b2ca924f20a4fe9d0093eb143a31361ec583bca4e86d05f06c64",
     "methodology/core.md": "636012acf73e289a6b5e1f0f2ef247b570ec5071929c35c80f31dd0f00b44bcc",
-    "methodology/manifest.json": "1b029718031897312e82d3c41e1a7b12497463440932456882dfae7105cfda22",
+    "methodology/manifest.json": "9e65f7c6810a7b31ac3ea20572973553c5009ee8bd76accb0be8303c7de073a8",
     "methodology/supports/ordered-changes.md": "856c1d752cc56db7a0cbf37939e10139040f49b80a44abd85142672e6b833d75",
     "templates/blocks/AGENTS.block.md.tmpl": "fcdeffea2a4187d504019b93920b08df64e482a9a06354db1f3ce1a8e8d9c662",
     "templates/blocks/CLAUDE.block.md.tmpl": "aece237a1a73e94d288ed46956c5acc2e7b7df951c2c9f841ea71b17fc50d35c",
