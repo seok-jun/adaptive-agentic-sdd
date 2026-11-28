@@ -20,7 +20,7 @@ flowchart TD
 ```text
 product/                       shared P
   src/ tests/ docs/             product facts and decisions
-  AGENTS.md                    existing common rules, if used by the team
+  AGENTS.md, CLAUDE.md          product instructions and new-project W entry guidance
   .agentics/default.yaml       optional connection only
 team-workflow/                 separate project-owned Git repository
   profile.json                 P references, entry, record ownership
@@ -32,7 +32,7 @@ user-config/agentics.json      local source allowlist, machine-specific paths
 work-records/                  chosen tracker/repository, not the distribution
 ```
 
-Records may instead use an existing tracker or an explicitly chosen P path; a new evidence repository is not required. A trial connection may remain local. Adoption creates no AGENTS/CLAUDE block, product-local skill or product setting. Team common instructions remain effective without selecting the method.
+Records may instead use an existing tracker or an explicitly chosen P path; a new evidence repository is not required. A trial connection may remain local. Team common instructions remain effective without selecting the method.
 
 ## First adoption
 
@@ -40,8 +40,16 @@ Records may instead use an existing tracker or an explicitly chosen P path; a ne
 2. Create a separate project-owned Git repository outside P. Copy `adaptive-sdd/workflow/`, `adaptive-sdd/methodology/` and `adaptive-sdd/LICENSE` as a starting point (Korean: `ko/adaptive-sdd/`). Do not run `install.py init/render` or copy its generated entries into P.
 3. Adapt W and create external `project/*.md` application documents before their consuming steps. The starter's nine roles are `agent-instruction-policy`, `build`, `execution-routing`, `issue-priority`, `issue-writing-guide`, `module-boundaries`, `sdd-workflow`, `skill-evals`, `tracker`. Use `templates/project/*.md.tmpl` as a field checklist, not approved settings. These documents are directly editable in this path.
 4. Keep product facts, required tests, approval authority, delegations and model bans tied to their approved P originals. Put grading, review depth, workflow routing and extra method-specific judgment points in W. Where P documents do not exist, distinguish code/CI observations, inference and proposed rules. Confirmed product decisions enter P through ordinary product changes; method adoption grants no authority to approve them.
-5. Create the external profile below. Confirm work-record location, access, retention responsibility and revision relation before application begins. Choose additional SDD locations at their consuming stage; reuse prior declarations. If missing, stop only dependent work and ask; never silently write into P or require a new external repository. Keep product evidence out of the public distribution.
-6. Review and commit project W in its own repository. Set its origin and the user's allowlist. Add `.agentics/<area>.yaml` to P with the **W commit**, not an upstream M commit. This connection is the only adoption-created P file; it does not select W for every task.
+5. Set the work-record location, access, retention owner and revision relation in the external profile. For a new project, complete the SDD declaration below before committing W in the next step. For other adoptions, reuse existing declarations or choose the location when SDD files are first needed. If a destination or access is unresolved, pause the dependent work and ask.
+6. Review and commit project W in its own repository. Set its origin and the user's allowlist. Add `.agentics/<area>.yaml` to P with the **W commit**, not an upstream M commit.
+
+**New-project setup**
+
+- Declare the SDD file location in the W repository's `project/sdd-workflow.md`. Reuse an existing declaration. For a first declaration, use `W/docs/sdd/{feature}/`, where W is the resolver's `workflow_dir`. With the starter layout the repository-relative path is `workflow/docs/sdd/{feature}/`. Use it for writing, reading, review and handoff. Add any missing SDD location or document reference to `profile.json`'s `records.location`, preserving existing tracker and PR destinations. Commit W files in a separate working copy and cite their commit and repository-relative path at handoff.
+- Check both `AGENTS.md` and `CLAUDE.md` at the root of P. Create each missing file. In existing files, preserve the team's instructions and append only missing guidance. Keep equivalent wording already present. Verify that a reader of either file can find the selected area connection and the SDD location declaration.
+
+> When the project workflow W is explicitly selected for this task, resolve P's `.agentics/<area>.yaml` connection with the trusted resolver and read the returned entry. Before writing SDD files, check the storage location in the selected W repository's `project/sdd-workflow.md`.
+
 
 Suggested setup request:
 
@@ -50,7 +58,7 @@ Use this reviewed public methodology as a starting point for an external project
 Keep P facts, common rules and authority in P. Adapt W to this project; do not assume
 continued upstream M use or synchronization. Follow the 1.0 adoption guide.
 Show procedure choices and unresolved authority/record-location decisions before using them.
-Create only the selected .agentics/<area>.yaml connection in P. Do not activate W yet.
+Follow the new-project setup to declare the SDD location in W and add missing entry guidance to both P instruction files. Pin the area connection and leave task selection for later.
 ```
 
 ## Connection and user allowlist
@@ -96,7 +104,7 @@ The allowlist uses the effective origin after any local Git `insteadOf` URL rewr
     {"path": "docs/authority.md", "revision": "task-start", "kind": "authority"}
   ],
   "records": {
-    "location": "existing project tracker selected by the owner",
+    "location": "existing project tracker selected by the owner; SDD: W/docs/sdd/{feature}/ (project/sdd-workflow.md)",
     "retention_owner": "project team",
     "revision_relation": "link product baseline/final revision and selected W commit in each task",
     "access_failure": "stop-dependent-work"

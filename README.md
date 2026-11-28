@@ -97,7 +97,7 @@ Spec-driven development, made popular for coding agents by tools such as GitHub 
 
 - **Process scales with risk, not file count.** The agent cannot lower an automatic escalation on its own.
 - **The agent stops at human decisions.** Scope cuts, delegation, Large merges and new product decisions are asked, not assumed. [Why the author moved away from routine design approvals (in Korean)](https://seok-jun.github.io/ai-agent-diary/series/agent-sdd/020-approvals-grew-lighter/).
-- **Your product repository stays clean.** No AGENTS/CLAUDE blocks or product-local skills. The project keeps only a small `.agentics/<area>.yaml` link, and the workflow is read only when someone selects it for a task.
+- **Starting a new project.** P’s `AGENTS.md` and `CLAUDE.md` explain how to enter W when selected for a task. W declares where to store SDD files.
 - **Built for existing codebases.** The owning module's tests run first and checks widen only on evidence. Work is tracked in GitHub Issues and PRs or in a shared folder.
 - **Evidence published as graded,** failures included.
 
@@ -148,7 +148,7 @@ Three names are used below: **P** is your product repository, **W** is the workf
 2. Review and commit W, map its name in your user-side allowlist, and place its commit in the area connection. This commit identifies **your W**, not an obligatory upstream M revision.
 3. In a fresh session explicitly select a task/area. Run the guide's read-only `tools/agentics.py` command, read the resolved entry and check record access before editing. Without selection the resolver reads no method files; a selected failure stops dependent work.
 
-The new path writes no AGENTS/CLAUDE blocks or product-local skills. A connection does not activate a method. See the guide's structure diagram, schemas, customization and [migration procedure](docs/customization.md#updates-and-migration). Existing `install.py` installations remain supported under the [legacy contract](docs/legacy-installation.md); they do not automatically migrate.
+A connection does not activate a method. See the guide's structure diagram, schemas, customization and [migration procedure](docs/customization.md#updates-and-migration). Existing `install.py` installations remain supported under the [legacy contract](docs/legacy-installation.md); they do not automatically migrate.
 
 When using the supplied starter unchanged, it is ready to merge when the work item has a grade and acceptance criteria, a claim was taken before the first edit, the owning module's tests ran first and the required checks passed on the final candidate, an `[IMPLEMENTATION SUMMARY]` records decisions, verification and remaining risks, and the change request links back to the work item. Who merges follows your settings. It is done after the agent confirms the actual merge, closes the work item and records product completion (`[PRODUCT COMPLETE]`, or a field of the closing record for Trivial/Small). Adapt the selected W based on project needs and observed work; upstream M remains an optional reference.
 
