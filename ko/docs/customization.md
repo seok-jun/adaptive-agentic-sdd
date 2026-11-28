@@ -20,7 +20,7 @@ flowchart TD
 ```text
 product/                       공유 P
   src/ tests/ docs/             제품 사실과 결정 원본
-  AGENTS.md                    기존 팀 공통 규칙(팀이 사용하는 경우)
+  AGENTS.md, CLAUDE.md          제품 공통 지침과 신규 프로젝트의 W 진입 안내
   .agentics/default.yaml       선택적 연결만
 team-workflow/                 별도 프로젝트 소유 Git 저장소
   profile.json                 P 참조·입구·기록 책임
@@ -32,7 +32,7 @@ user-config/agentics.json      로컬 출처 허용 목록; 기기별 경로
 work-records/                  선택한 tracker/저장소; 공개 배포본과 분리
 ```
 
-기록은 기존 tracker나 명시적으로 선택한 P 경로에 둘 수도 있다. 새 증거 저장소는 의무가 아니다. 시험용 연결은 로컬에만 둘 수 있다. 적용은 AGENTS/CLAUDE 구간·P 스킬·제품 설정을 만들지 않는다. 팀 공통 지침은 방법론 미선택 때도 유효하다.
+기록은 기존 tracker나 명시적으로 선택한 P 경로에 둘 수도 있다. 새 증거 저장소는 의무가 아니다. 시험용 연결은 로컬에만 둘 수 있다. 팀 공통 지침은 방법론 미선택 때도 유효하다.
 
 ## 최초 적용
 
@@ -40,8 +40,16 @@ work-records/                  선택한 tracker/저장소; 공개 배포본과 
 2. P 밖에 프로젝트 소유 Git 저장소를 만든다. `ko/adaptive-sdd/workflow/`·`methodology/`·`LICENSE`를 시작점으로 복사한다(영문은 `adaptive-sdd/`). `install.py init/render`를 실행하거나 생성 입구를 P에 복사하지 않는다.
 3. W를 수정하고 소비 단계 전에 외부 `project/*.md` 적용 문서를 준비한다. 시작본의 아홉 역할은 `agent-instruction-policy`, `build`, `execution-routing`, `issue-priority`, `issue-writing-guide`, `module-boundaries`, `sdd-workflow`, `skill-evals`, `tracker`다. `templates/project/*.md.tmpl`은 필드 체크리스트로 참고하며 승인된 설정으로 쓰지 않는다. 이 경로의 적용 문서는 직접 수정 가능하다.
 4. 제품 사실·필수 테스트·승인 권한·위임·모델 금지는 P의 승인 원본과 연결한다. 등급·리뷰 깊이·방법론 routing·추가 방법론 판단 지점은 W에 둔다. P 문서가 없으면 코드/CI 관찰·추론·규칙 제안을 구분한다. 확정된 제품 결정은 일반 제품 변경으로 P에 기록하며 방법론 적용이 승인 권한을 만들지 않는다.
-5. 아래 외부 profile을 작성한다. 적용 시작 전에 작업 기록 위치·접근·보존 책임·revision 대응을 확인한다. 추가 SDD 위치는 해당 단계에서 정하고 이미 선언했으면 재질문하지 않는다. 없으면 의존 단계만 멈추고 묻는다. P에 조용히 쓰거나 새 외부 저장소를 강요하지 않는다. 제품 증거를 공개 배포 저장소에 넣지 않는다.
-6. 프로젝트 W를 검토하고 자체 저장소에 commit한다. origin과 사용자 허용 목록을 설정한다. P에 `.agentics/<영역>.yaml`을 추가하며 **공개 M이 아닌 W commit**을 쓴다. 적용이 P에 만드는 파일은 이 연결뿐이며 모든 작업에 W를 선택하는 효과가 없다.
+5. 외부 `profile.json`의 `records`에 작업 기록 위치, 접근, 보존 책임과 revision 대응을 정한다. 신규 프로젝트에서는 다음 단계에서 W를 커밋하기 전에 아래의 SDD 위치 선언을 마친다. 그 밖의 적용에서는 기존 선언을 재사용하고, 위치가 없으면 SDD가 필요한 단계에서 정한다. 위치나 접근 권한이 미정이면 해당 기록에 의존하는 작업만 멈추고 확인한다.
+6. 프로젝트 W를 검토하고 자체 저장소에 commit한다. origin과 사용자 허용 목록을 설정한다. P에 `.agentics/<영역>.yaml`을 추가하며 **공개 M이 아닌 W commit**을 쓴다.
+
+**신규 프로젝트 설정**
+
+- W 저장소의 `project/sdd-workflow.md`에 SDD 파일의 기준을 적는다. 기존 경로 선언이 있으면 재사용한다. 처음 정할 때는 `W/docs/sdd/{feature}/`를 사용한다. 여기서 W는 resolver가 반환하는 `workflow_dir`이다. 기본 구성에서 저장소 기준 경로는 `workflow/docs/sdd/{feature}/`다. 작성·조회·검토·인계에 같은 경로를 쓴다. `profile.json`의 `records.location`에는 기존 이슈·PR 등 기록 위치를 보존하고 빠진 SDD 경로나 문서 참조만 추가한다. W 파일은 별도 작업 사본에서 커밋하고, 인계에는 그 커밋과 파일 경로를 남긴다.
+- P 루트의 `AGENTS.md`와 `CLAUDE.md`를 각각 확인한다. 파일이 없으면 만들고, 있으면 기존 내용을 보존하며 아래에서 빠진 안내만 덧붙인다. 같은 의미의 안내가 이미 있으면 그대로 둔다. 두 파일 모두에서 선택한 영역의 연결과 SDD 위치 선언을 찾을 수 있는지 확인한다.
+
+> 이 작업에 프로젝트 절차 W를 명시적으로 선택했으면 신뢰한 resolver로 P의 `.agentics/<영역>.yaml` 연결을 확인하고 반환된 입구를 읽는다. SDD를 작성하기 전에 선택된 W 저장소의 `project/sdd-workflow.md`에서 저장 위치를 확인한다.
+
 
 최초 구성 요청 예:
 
@@ -50,7 +58,7 @@ work-records/                  선택한 tracker/저장소; 공개 배포본과 
 P의 사실·공통 규칙·권한은 P에 유지하고 W를 프로젝트에 맞게 수정해줘.
 공개 M의 지속 사용이나 동기화를 전제하지 말고 1.0 적용 가이드를 따라줘.
 방법 선택과 미결 권한·기록 위치를 사용 전에 보여줘.
-P에는 선택한 .agentics/<영역>.yaml만 만들고 아직 W를 활성화하지 마.
+신규 프로젝트 설정 절차에 따라 W에 SDD 위치를 선언하고 P의 두 지침 파일에 빠진 진입 안내를 추가해줘. 영역 연결은 고정하되 작업 선택은 나중에 할게.
 ```
 
 ## 연결과 사용자 허용 목록
@@ -96,7 +104,7 @@ placeholder는 실제 SHA로 바꾼다. `methodology`는 프로젝트 방법 이
     {"path": "docs/authority.md", "revision": "task-start", "kind": "authority"}
   ],
   "records": {
-    "location": "소유자가 선택한 기존 프로젝트 tracker",
+    "location": "소유자가 선택한 기존 프로젝트 tracker; SDD: W/docs/sdd/{feature}/ (project/sdd-workflow.md)",
     "retention_owner": "프로젝트 팀",
     "revision_relation": "각 작업에 제품 기준/최종 revision과 선택한 W commit 연결",
     "access_failure": "stop-dependent-work"
