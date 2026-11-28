@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-11-28
+
+- Clarify design blockers, recovery handoffs and when a decision is due. Add three optional adoption examples, versioned measurement guidance and domain-map completion rules (PRs #20–#23). [English release notes](docs/releases/1.2.0.md) · [한국어 릴리스 노트](ko/docs/releases/1.2.0.md).
+- Since v1.1.0, #18 also documented the prior Small experiment’s reading-set limitation and #19 added methodology diary links.
+
 ## 1.1.0 — 2026-11-07
 
 - Small keeps Medium's safeguards and gets Trivial's paperwork. `small-work.md` names a closed reading set with exception triggers, and a normal Trivial/Small task writes three records: CLAIM, IMPLEMENTATION SUMMARY and CLOSED, with merge, closure, product completion, cleanup and release as labelled CLOSED fields defined by each tracker adapter. Prior-observation searches, routine model lines, per-close methodology judgment, the unavailable-check placeholder, routine token checkpoints and the 150-character split rule now apply to Medium and above. On GitHub, a compact CLAIM ends with a terminal `CLOSED.release` or, after escalation, a full-procedure `[RELEASE]` naming that CLAIM. Medium/Large procedures, grade rules, resolver and installer are unchanged. Both editions, skill entries, eval cases and manifests updated.
