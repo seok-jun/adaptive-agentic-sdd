@@ -15,6 +15,21 @@ When a connection tool's recommendation feature is used, its classification depe
 
 Choose an improvement approach based on the cause, expected benefit and cost, first considering reuse or repair of existing measures. Consider mechanical checks or execution controls for conditions that can be evaluated clearly against identifiable inputs and targets at the relevant time; use guidance and review for the interpretation that remains. Complete coverage is not a prerequisite: assess whether the improvement is useful within its stated limits, without weakening required protections or verification. Distinguish human decisions from automated enforcement of an already decided policy, and follow existing authority for changes. Explain the choice and remaining limits in the existing improvement candidate. This principle does not add a new document, classification table or approval step.
 
+## Choosing a measure for a new procedure
+
+When a project chooses to evaluate a new procedure, start with the decision the result will inform. Before looking at results, define when the procedure applies, what counts as one eligible observation, the reporting interval, and which permitted source shows the outcome. For a proportion, state what qualifies for the numerator and denominator and how unknown outcomes are handled. Reuse an existing measure if it answers the same question. Use evidence already authorized for this evaluation; a manual review of incident records does not acquire permission to collect normal runs.
+
+Keep the measure's identity and give its definition a new version when the same evidence could yield a different count or interpretation. Changes to eligibility, the unit counted, outcome criteria, or the denominator qualify. For example, switching from distinct items retried to retry attempts changes the unit counted: one item retried three times contributes one under the first definition and three under the second. Label results with the definition version used and report versions separately. For a like-for-like comparison, recompute both periods under one definition only if the retained evidence supports it, and label that comparison. A wording correction that preserves the meaning needs no new version.
+
+Suppose a project asks how often a handoff identifies the responsible team. Count each eligible handoff once. Use an authorized register to establish which handoffs occurred in the interval and the handoff record to check the team. A readable, complete record with no team named is a measured negative outcome. If a record is unavailable or too incomplete to determine whether it names the team, the outcome is unknown. If the register covers only part of the interval, report the observed scope and the gap. Do not present that subtotal as the result for the full interval. The table illustrates these distinctions in existing records; no separate form or approval is needed.
+
+| Evidence for the interval | Report |
+| --- | --- |
+| The register covers the interval and contains no eligible handoffs. | 0 eligible observations. The proportion is undefined. |
+| The register cannot establish which handoffs occurred. | Eligible count unmeasured; state the missing coverage. |
+| The register lists three eligible handoffs. One record names the team, one complete record omits it, and one cannot be read. | 3 eligible, 2 measured, 1 unknown. Of the measured records, 1 of 2 names the team. |
+| The register lists three eligible handoffs, but none of their records can be read. | 3 eligible, 0 measured, 3 unknown. The proportion is undefined. |
+
 ## Using observations for the next judgment
 
 A manual improvement review reads existing closing summaries and event evidence using the closing state, scope, and query means defined by the project connection. It does not assume a particular hosting service, comments, or a particular closing marker. Do not retroactively write empty events or normal-step records for tasks without problem records. The absence of records proves neither flawlessness nor non-performance. Also distinguish whether collection is possible from whether the meaning analysis of events is complete.
