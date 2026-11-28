@@ -124,6 +124,33 @@ Native skill installation is not required: the user can explicitly ask the agent
 
 After retaining closing evidence, end the task's method scope. Start another task, representative area or method in a fresh session. A close message or disabling a skill cannot erase prior instructions. P authority remains in force. Selected load/access failure blocks dependent work; unselected methods never block ordinary work.
 
+## Optional examples for a project-owned W
+
+A project can adopt any of these examples independently. Each illustrates a local choice under the [starter activation contract](../adaptive-sdd/workflow/activation.md).
+
+### Select pinned W by default for file-writing tasks
+
+A team can explicitly adopt a standing instruction in P that selects its pinned W for file-writing issue tasks. To use this convention, adapt the project W entry to recognize that instruction; the connection file alone does not select a method. A read-only investigation or a task the user explicitly chooses to do without W follows P's ordinary rules. P determines edit authority and required checks in every case. If an investigation leads to a file-writing issue task covered by the standing instruction, select W in a fresh session before editing, unless the user explicitly opts out.
+
+For a selected task, use a fresh session and name the task and representative area. If the team chooses to check for updates, a separately reviewed project-side check compares the pin with the trusted remote W revision. On a difference, ask whether to keep the pin or update it through the project's review process before starting. If the comparison fails, report the failure and ask how to proceed. Use no command from the connection data or W for this check. After a pin update, select the new commit in a fresh session. Whenever proceeding with W, run the reviewed external resolver against the allowlisted checkout at the selected commit, even if the comparison was skipped or returned a match. On BLOCKED, stop dependent work; only an explicit user choice can switch the task to another revision or to working without W. After READY, read the W entry and applicable P sources and confirm access and write authority for the declared records. A running task keeps its selected snapshot.
+
+### Map symptoms to the first code location to inspect
+
+A project with several entry points can keep a short map alongside its product sources. For a fictional stargazing app, two reports about a missing star would lead to different first reads:
+
+| Report | First read in the fictional project | Next question |
+| --- | --- | --- |
+| A star is missing from search results | `catalog/search.py`, `find_stars` | Does the result already omit the star before the display receives it? |
+| Search finds the star, but the chart is blank | `chart/render.py`, `draw_star` | Does the renderer receive the selected coordinates? |
+
+Use real paths and symbols verified in P when adapting the example. Start at a supplied stack frame or symbol when it is more precise. If no row fits, search the relevant module. The map directs the first read; consult current code for behavior and P's approved sources for requirements and authority. A project that maintains a central domain guide can link to it.
+
+### Send a new file’s text once when Small work already needs a CODE review
+
+The [compact Small route](../adaptive-sdd/workflow/process/small-work.md) normally uses self-review. If a separate CODE review is already called for and its input contains both a diff and full source, the project can omit one duplicate. For example, a newly added text file may already appear in full in a single addition hunk.
+
+If P or the review owner requires both copies, send both. Otherwise, first confirm that the path is absent from the diff’s base revision and is a newly added regular text file in the candidate. Reconstruct the bytes from the complete hunk in the diff the reviewer will receive and compare their SHA-256 with the Git blob bytes for that path at the exact candidate commit. Only a match permits omission of the second copy. Provide the candidate revision, complete changed-file inventory, file digest, diff and line mapping to the reviewer. Send the full source on request or whenever the comparison fails or reconstruction is uncertain, including a truncated hunk, ambiguous line endings or an unaccounted-for missing final newline. Existing files, renames, empty files, symlinks, submodules and binary changes fall outside this shortcut. The example preserves the full review evidence; it makes no prediction about review time or defect detection.
+
 ## Updates and migration
 
 M updates are optional. Keep, adapt, partially adopt or stop consulting M at the user's discretion. Do not overwrite customized W with a public bundle. If requested, compare the selected upstream changes and decide under project authority what to incorporate. Origin notes are optional; the selected **W commit** identifies the task procedure.
