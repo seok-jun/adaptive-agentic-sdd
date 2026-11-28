@@ -112,6 +112,11 @@ class SelectiveReadingTests(unittest.TestCase):
         for path, digest in sample['unchanged_guards'].items():
             text = (BUNDLE / path).read_text(encoding="utf-8")
             if path == 'workflow/process/design-review.md':
+                # Remove only the added paragraphs before comparing every legacy guard byte.
+                for opening in ('Review A, Review B 또는 단일 독립 검토자가', '해당 영역을 정하는 결정과', '중단·복구 지점에서'):
+                    pattern = r'\n' + re.escape(opening) + r'[^\n]+\n'
+                    text, count = re.subn(pattern, '', text)
+                    self.assertEqual(count, 1)
                 text = without_profile_additions(text)
             if path == 'workflow/process/verification.md':
                 text = without_review_profile_dispatch(without_human_judgment_clarification(text))
