@@ -1,0 +1,567 @@
+<!doctype html><html lang="@@LANG@@"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#172e33;font:15px/1.55 "Inter","Malgun Gothic",system-ui,sans-serif}header{background:#16383c;color:#fff;border-bottom:5px solid #efa659}main,.wrap{max-width:1320px;margin:auto;padding:26px 4vw}header .wrap{display:flex;align-items:end;justify-content:space-between;gap:20px}.digest{cursor:pointer;font:12px monospace;max-width:310px;overflow-wrap:anywhere;color:#c4d7ce}h1{font-size:clamp(28px,3vw,44px);margin:0;letter-spacing:-.05em}h2{font-size:20px;margin:0 0 13px}h3{font-size:16px;margin:18px 0 8px}label{display:grid;gap:4px;color:#39565a;font-weight:600;font-size:13px}select,button{font:inherit;color:inherit;background:white;border:1px solid #aabbb5;border-radius:5px;padding:7px 12px}button,summary{cursor:pointer}.filters,nav,.choices{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.filters select{min-width:140px}nav{gap:4px;margin:20px 0}nav button{border:0;background:transparent;padding:9px 16px}nav button[aria-pressed=true]{background:#193e42;color:white}.stats,.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr);margin:22px 0}.grid{grid-template-columns:1fr 1fr}.card,article{background:#fff;border:1px solid #d5ddd7;border-radius:10px;padding:18px 22px;min-width:0}.card strong{display:block;font-size:32px;font-variant-numeric:tabular-nums;line-height:1.25;color:#116657}article{margin:0 0 15px}small,.muted{color:#526969}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #e1e6e0;vertical-align:top}th{color:#45615d;background:#f1f5ef}.scroll{overflow:auto}.bar{display:grid;grid-template-columns:minmax(6em,1fr) 2fr auto;align-items:center;gap:12px;margin:9px 0}.bar i{height:9px;border-radius:4px;background:#e3ece4;overflow:hidden}.bar em{display:block;height:100%;background:#2f8572}.warm em{background:#d18c46}.link{background:none;border:0;padding:0;color:#096253;text-decoration:underline;text-underline-offset:3px}.entry{border-top:1px solid #d9e2dc;padding:9px 0}.entry summary{font-weight:650}.pill{display:inline-block;background:#eaf0e9;padding:2px 8px;border-radius:4px}.muted{margin:6px 0 12px}code{font-size:12px}p{overflow-wrap:anywhere}@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}header .wrap{align-items:start;flex-direction:column}.filters select{min-width:90px}.wrap,main{padding:18px}.card,article{padding:14px}nav button{padding:6px}}
+</style><header><div class="wrap"><h1>@@TITLE@@</h1><details class="digest"><summary>@@DIGEST_LABEL@@</summary>@@DIGEST@@</details></div></header><main>
+<div id="app"></div><noscript>@@STATIC@@</noscript></main>
+<script type="application/json" id="payload">@@PAYLOAD@@</script><script>
+const { events, words: w } = JSON.parse(
+  document.getElementById("payload").textContent,
+);
+const app = document.getElementById("app"),
+  byId = new Map(events.map((r) => [r.id, r]));
+const unique = (xs) => [...new Set(xs)].sort();
+function group(rows, key) {
+  const groups = new Map();
+  for (const row of rows) {
+    const k = key(row);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(row);
+  }
+  return groups;
+}
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function button(text, fn, cls) {
+  const b = el("button", text, cls);
+  b.onclick = fn;
+  return b;
+}
+function select(label, values, all) {
+  const l = el("label", label),
+    s = el("select");
+  if (all) s.add(new Option(w.all, ""));
+  for (const value of values) s.add(new Option(value, value));
+  l.append(s);
+  return [l, s];
+}
+function panel(title) {
+  const box = el("article");
+  box.append(el("h2", title));
+  return box;
+}
+function table(head, rows) {
+  const outer = el("div", undefined, "scroll"),
+    t = el("table"),
+    h = t.createTHead().insertRow();
+  for (const x of head) h.append(el("th", x));
+  const body = t.createTBody();
+  for (const row of rows) {
+    const tr = body.insertRow();
+    for (const x of row) {
+      const cell = tr.insertCell();
+      if (x instanceof Node) cell.append(x);
+      else cell.textContent = x;
+    }
+  }
+  outer.append(t);
+  return outer;
+}
+const filters = el("div", undefined, "filters"),
+  controls = {};
+for (const [key, label] of [
+  ["revision", w.rev],
+  ["stage", w.stage],
+  ["scope", w.kind],
+  ["task", w.task],
+]) {
+  const [l, s] = select(label, unique(events.map((r) => r[key])), true);
+  controls[key] = s;
+  s.onchange = render;
+  filters.append(l);
+}
+filters.append(
+  button(w.reset, () => {
+    Object.values(controls).forEach((s) => (s.value = ""));
+    render();
+  }),
+);
+const stats = el("div", undefined, "stats"),
+  nav = el("nav"),
+  view = el("div");
+app.append(filters, stats, nav, view);
+let tab = "overview";
+const pages = ["overview", "patterns", "retries", "compare", "index"];
+for (const page of pages)
+  nav.append(
+    button(w[page], () => {
+      tab = page;
+      render();
+    }),
+  );
+function detail(title, body) {
+  const d = el("details", undefined, "entry");
+  d.append(el("summary", title), body);
+  return d;
+}
+function outcome(r) {
+  return w[
+    { passed: "passed", failed: "failed", unconfirmed: "unknown" }[r.result]
+  ];
+}
+function evidence(rows) {
+  return table(
+    [
+      w.attempt,
+      w.task,
+      w.rev,
+      w.kind,
+      w.stage,
+      w.result,
+      w.source,
+      w.parent,
+      w.rework,
+      w.reason,
+      w.changeRef,
+      w.resolved,
+    ],
+    rows.map((r) => [
+      r.id,
+      r.task,
+      r.revision,
+      r.scope,
+      r.stage,
+      outcome(r),
+      r.source,
+      r.retry_of || "—",
+      r.rework_of || "—",
+      r.retry_reason || "—",
+      r.change_ref || "—",
+      (r.resolves || []).map((l) => l.attempt + " / " + l.problem).join(", ") ||
+        "—",
+    ]),
+  );
+}
+function measure(rows, key) {
+  const values = rows.filter((r) =>
+    Object.prototype.hasOwnProperty.call(r, key),
+  );
+  return (
+    (values.length
+      ? values.reduce((a, r) => a + BigInt(r[key]), 0n).toLocaleString()
+      : "—") +
+    " (" +
+    values.length +
+    "/" +
+    rows.length +
+    ")"
+  );
+}
+function findings(rows) {
+  const observations = [];
+  for (const r of rows)
+    for (const f of r.findings || []) observations.push({ r, f });
+  return group(observations, (x) =>
+    [x.r.scope, x.r.revision, x.r.task, x.f.problem].join("/"),
+  );
+}
+const allProblems = findings(events);
+function bars(title, map, warm) {
+  const p = panel(title),
+    entries = [...map].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (!entries.length) p.append(w.empty);
+  for (const [key, n] of entries) {
+    const line = el("div", undefined, "bar" + (warm ? " warm" : "")),
+      track = el("i"),
+      fill = el("em");
+    fill.style.width = (100 * n) / entries[0][1] + "%";
+    track.append(fill);
+    line.append(el("span", key), track, el("b", n));
+    p.append(line);
+  }
+  return p;
+}
+function overview(rows, problems) {
+  const mixed = new Set(rows.map((r) => r.scope)).size > 1;
+  const scoped = (items, k) => (mixed ? items[0].r.scope + " / " + k : k);
+  const det = new Map(),
+    orig = new Map();
+  for (const [key, items] of problems) {
+    const stages = unique(items.map((x) => x.r.stage)),
+      origins = unique(
+        allProblems.get(key).flatMap((x) => (x.f.origin ? [x.f.origin] : [])),
+      );
+    for (const stage of stages) {
+      const k = scoped(items, stage);
+      det.set(k, (det.get(k) || 0) + 1);
+    }
+    const k = scoped(
+      items,
+      origins.length > 1 ? w.conflict : origins[0] || w.unknown,
+    );
+    orig.set(k, (orig.get(k) || 0) + 1);
+  }
+  const grid = el("div", undefined, "grid");
+  grid.append(bars(w.byDetection, det, false), bars(w.byOrigin, orig, true));
+  view.append(grid);
+  const matrix = panel(w.matrix);
+  matrix.append(el("p", w.matrixNote, "muted"));
+  const grouped = group(rows, (r) => [r.scope, r.revision, r.stage].join("/")),
+    originCounts = new Map();
+  const lines = [];
+  for (const [problem, items] of problems) {
+    const origins = unique(
+      allProblems.get(problem).flatMap((x) => (x.f.origin ? [x.f.origin] : [])),
+    );
+    const phase = origins.length > 1 ? w.conflict : origins[0] || w.unknown;
+    const r = items[0].r;
+    const key = [r.scope, r.revision, phase].join("/");
+    originCounts.set(key, (originCounts.get(key) || 0) + 1);
+    if (!controls.stage.value && !grouped.has(key)) grouped.set(key, []);
+  }
+  for (const [key, rs] of grouped) {
+    const retries = rs.filter((r) => r.retry_of).length;
+    const action =
+      rs.length === 0
+        ? "—"
+        : button(
+            rs.length,
+            () => {
+              const r = rs[0];
+              controls.scope.value = r.scope;
+              controls.revision.value = r.revision;
+              controls.stage.value = r.stage;
+              tab = "index";
+              render();
+            },
+            "link",
+          );
+    lines.push([
+      ...key.split("/"),
+      action,
+      rs.filter((r) => r.result === "failed").length,
+      originCounts.get(key) || 0,
+      findings(rs).size,
+      retries,
+      rs.filter((r) => r.rework_of).length,
+      measure(rs, "elapsed_ms"),
+      measure(rs, "total_tokens"),
+      measure(rs, "cost_microusd"),
+    ]);
+  }
+  matrix.append(
+    table(
+      [
+        w.kind,
+        w.rev,
+        w.stage,
+        w.attempts,
+        w.failed,
+        w.origin,
+        w.detected,
+        w.retries,
+        w.rework,
+        w.ms,
+        w.tokens,
+        w.usd,
+      ],
+      lines,
+    ),
+  );
+  view.append(matrix);
+  const cost = panel(w.resources);
+  cost.append(
+    table(
+      [
+        w.kind,
+        w.rev,
+        w.request,
+        w.model,
+        w.support,
+        w.attempts,
+        w.tokens,
+        w.ms,
+        w.usd,
+      ],
+      Array.from(
+        group(rows, (r) =>
+          [
+            r.scope,
+            r.revision,
+            r.request_type || "—",
+            r.model || "—",
+            r.support || "—",
+          ].join("/"),
+        ),
+        ([key, rs]) => [
+          ...key.split("/"),
+          rs.length,
+          measure(rs, "total_tokens"),
+          measure(rs, "elapsed_ms"),
+          measure(rs, "cost_microusd"),
+        ],
+      ),
+    ),
+  );
+  view.append(cost);
+  const counters = ["input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "reasoning_tokens"];
+  if (rows.some(r => counters.some(key => key in r))) {
+    const coverage = panel(w.breakdown);
+    coverage.append(el("p", w.tokenNote, "muted"));
+    const groups = group(rows, r => [r.scope, r.revision, r.stage, r.model || "—"].join("/"));
+    coverage.append(table([w.kind,w.rev,w.stage,w.model,...counters.map(k=>w[k])],
+      Array.from(groups, ([key, rs]) => [...key.split("/"),...counters.map(k=>measure(rs,k))])));
+    view.append(coverage);
+  }
+  const supports = group(rows.filter(r => r.support), r => [r.scope,r.revision,r.stage,r.support].join("/"));
+  if (supports.size) {
+    const panelNode = panel(w.supportResults);
+    for (const [key, rs] of supports) {
+      const scored = rs.filter(r => r.support_result);
+      const counts = Array.from(group(scored, r => r.support_result), ([value, attempts]) => value+" × "+attempts.length);
+      const summary = key.split("/").join(" · ")+" — "+(counts.join(", ") || "—")+" ("+scored.length+"/"+rs.length+")";
+      panelNode.append(detail(summary,table([w.attempt,w.supportResult,w.source],
+        rs.map(r=>[r.id,r.support_result || w.unknown,r.source]))));
+    }
+    view.append(panelNode);
+  }
+}
+function patterns(rows, problems) {
+  const box = panel(w.patterns);
+  box.append(el("p", w.patternNote, "muted"));
+  const sorted = [...problems].sort(
+    (a, b) =>
+      new Set(b[1].map((x) => x.r.id)).size -
+      new Set(a[1].map((x) => x.r.id)).size,
+  );
+  for (const [key, items] of sorted) {
+    const ids = unique(items.map((x) => x.r.id));
+    const body = el("div");
+    const seen = new Set(ids);
+    body.append(
+      table(
+        [w.attempt, w.detected, w.source, w.origin, w.bases, w.selection],
+        allProblems
+          .get(key)
+          .map(({ r, f }) => [
+            r.id,
+            r.stage,
+            r.source,
+            f.origin || w.unknown,
+            f.basis || "—",
+            seen.has(r.id) ? w.selected : w.context,
+          ]),
+      ),
+    );
+    const allIds = new Set(allProblems.get(key).map((x) => x.r.id));
+    const fixes = events.filter((r) =>
+      (r.resolves || []).some(
+        (l) => allIds.has(l.attempt) && l.problem === items[0].f.problem,
+      ),
+    );
+    body.append(
+      el("h3", w.resolved),
+      fixes.length
+        ? table(
+            [w.attempt, w.stage, w.source, w.selection],
+            fixes.map((r) => [
+              r.id,
+              r.stage,
+              r.source,
+              rows.includes(r) ? w.selected : w.context,
+            ]),
+          )
+        : el("p", w.empty),
+    );
+    box.append(
+      detail(
+        key.split("/").join(" · ") + "  /  " + w.attempts + " " + ids.length,
+        body,
+      ),
+    );
+  }
+  if (!sorted.length) box.append(w.empty);
+  view.append(box);
+  const cross = panel(w.cross);
+  const labeled = [];
+  for (const [key, items] of problems)
+    for (const pattern of unique(
+      items.flatMap((x) => (x.f.pattern ? [x.f.pattern] : [])),
+    ))
+      labeled.push({
+        key,
+        pattern,
+        scope: items[0].r.scope,
+        task: items[0].r.task,
+        items,
+      });
+  for (const [key, items] of group(labeled, (x) => x.scope + "/" + x.pattern)) {
+    const records = new Map();
+    for (const item of items)
+      for (const x of item.items)
+        if (x.f.pattern === item.pattern) records.set(x.r.id, x.r);
+    cross.append(
+      detail(
+        key + " · " + w.tasks + " " + unique(items.map((x) => x.task)).length,
+        evidence([...records.values()]),
+      ),
+    );
+  }
+  if (!labeled.length) cross.append(w.empty);
+  view.append(cross);
+}
+function retries(rows) {
+  const box = panel(w.retries);
+  box.append(el("p", w.retryNote, "muted"));
+  const linked = rows.filter((r) => r.retry_of);
+  if (!linked.length) box.append(w.empty);
+  const selected = new Set(rows.map((r) => r.id));
+  for (const r of linked) {
+    const chain = [r];
+    let cur = r;
+    while (cur.retry_of && byId.has(cur.retry_of)) {
+      cur = byId.get(cur.retry_of);
+      chain.push(cur);
+    }
+    chain.reverse();
+    const body = el("div");
+    if (chain[0].retry_of)
+      body.append(el("p", w.missing + " · " + chain[0].retry_of));
+    body.append(
+      table(
+        [w.attempt, w.rev, w.stage, w.result, w.source, w.reason, w.selection],
+        chain.map((a) => [
+          a.id,
+          a.revision,
+          a.stage,
+          outcome(a),
+          a.source,
+          a.retry_reason || "—",
+          selected.has(a.id) ? w.selected : w.context,
+        ]),
+      ),
+    );
+    box.append(
+      detail(
+        chain.map((a) => a.id + " (" + outcome(a) + ")").join(" → "),
+        body,
+      ),
+    );
+  }
+  view.append(box);
+}
+function compare(rows) {
+  const p = panel(w.compare);
+  view.append(p);
+  p.append(el("p", w.compareNote, "muted"));
+  const revs = unique(rows.map((r) => r.revision));
+  if (revs.length < 2) {
+    p.append(w.needTwo);
+    return;
+  }
+  const [la, a] = select(w.baseline, revs, false),
+    [lb, b] = select(w.target, revs, false);
+  b.selectedIndex = 1;
+  const c = el("div", undefined, "choices"),
+    out = el("div");
+  c.append(la, lb);
+  p.append(c, out);
+  function update() {
+    out.replaceChildren();
+    if (a.value === b.value) {
+      out.append(w.needTwo);
+      return;
+    }
+    const cases = group(
+      rows.filter((r) => r.case_id && !r.retry_of),
+      (r) => [r.scope, r.task, r.stage, r.case_id].join("/"),
+    );
+    const pairs = [];
+    for (const [key, rs] of cases) {
+      const x = rs.filter((r) => r.revision === a.value),
+        y = rs.filter((r) => r.revision === b.value);
+      if (!x.length && !y.length) continue;
+      const usable =
+        x.length === 1 &&
+        y.length === 1 &&
+        x[0].result !== "unconfirmed" &&
+        y[0].result !== "unconfirmed";
+      pairs.push([
+        ...key.split("/"),
+        x.map((r) => outcome(r) + " · " + r.source).join(", ") || "—",
+        y.map((r) => outcome(r) + " · " + r.source).join(", ") || "—",
+        usable
+          ? x[0].result === y[0].result
+            ? w.same
+            : y[0].result === "passed"
+              ? w.gain
+              : w.loss
+          : w.insufficient,
+      ]);
+    }
+    const changes = unique(
+      rows
+        .filter((r) => [a.value, b.value].includes(r.revision) && r.change_ref)
+        .map((r) => r.revision + " · " + r.change_ref),
+    );
+    out.append(
+      el("p", w.changeRef + ": " + (changes.join(", ") || "—"), "muted"),
+    );
+    const verdicts = pairs.map((p) => p[p.length - 1]);
+    out.append(
+      el(
+        "p",
+        [w.gain, w.loss, w.same, w.insufficient]
+          .map((v) => v + ": " + verdicts.filter((x) => x === v).length)
+          .join("  /  "),
+      ),
+    );
+    out.append(
+      pairs.length
+        ? table(
+            [w.kind, w.task, w.stage, w.case, a.value, b.value, w.change],
+            pairs,
+          )
+        : w.empty,
+    );
+  }
+  a.onchange = b.onchange = update;
+  update();
+}
+function render() {
+  const rows = events.filter((r) =>
+      Object.entries(controls).every(([k, s]) => !s.value || r[k] === s.value),
+    ),
+    problems = findings(rows);
+  stats.replaceChildren();
+  for (const [label, n] of [
+    [w.attempts, rows.length],
+    [w.tasks, unique(rows.map((r) => r.task)).length],
+    [w.problems, problems.size],
+    [w.retries, rows.filter((r) => r.retry_of).length],
+  ]) {
+    const c = el("div", undefined, "card");
+    c.append(el("small", label), el("strong", n));
+    stats.append(c);
+  }
+  [...nav.children].forEach((b, i) =>
+    b.setAttribute("aria-pressed", pages[i] === tab),
+  );
+  view.replaceChildren();
+  if (!rows.length) {
+    view.append(el("p", w.empty));
+    return;
+  }
+  if (tab === "overview") overview(rows, problems);
+  else if (tab === "patterns") patterns(rows, problems);
+  else if (tab === "retries") retries(rows);
+  else if (tab === "compare") compare(rows);
+  else {
+    const p = panel(w.index);
+    for (const [task, rs] of group(rows, (r) => r.task)) {
+      const item = detail(
+        task + " · " + w.attempts + " " + rs.length,
+        evidence(rs),
+      );
+      item.open = true;
+      p.append(item);
+    }
+    view.append(p);
+  }
+}
+render();
+</script></html>

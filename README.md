@@ -65,7 +65,7 @@ your-product/                 your existing repository (P)
 └─ .agentics/default.yaml     NEW: link to your workflow commit
 team-workflow/                NEW: Git repository your team owns (W)
 ├─ profile.json               where P's sources and work records are
-├─ workflow/                  the four skills and procedures, editable
+├─ workflow/                  task skills, observation reporting and procedures, editable
 ├─ methodology/               adopted core principles
 ├─ project/*.md               your choices: build, tracker, grading, routing ...
 └─ LICENSE                    keeps the starter's MIT notice
@@ -154,7 +154,8 @@ When using the supplied starter unchanged, it is ready to merge when the work it
 
 ## What you get
 
-- **Four skills:** `managing-issues` (create and grade work items), `parallel-development` (claims and isolated worktrees), `implementing-issues` (design and implementation by grade), `finishing-issues` (verification, closing and cleanup).
+- **Observation reporting:** On a requested review, use the [optional skill](adaptive-sdd/workflow/skills/reporting-observations/SKILL.md) to collect existing evidence and render Markdown and HTML.
+- **Four task skills:** `managing-issues` (create and grade work items), `parallel-development` (claims and isolated worktrees), `implementing-issues` (design and implementation by grade), `finishing-issues` (verification, closing and cleanup).
 - **A compact route for routine work:** Trivial and Small tasks follow [one procedure](adaptive-sdd/workflow/process/small-work.md) with a fixed reading set and three records (claim, summary, close) instead of preloading all four skills. Required checks, claims and merge authority stay the same as Medium.
 - **Work tracking:** GitHub Issues and PRs, or work documents in a shared folder outside the repository. The procedures use tracker-neutral terms; each [adapter](adaptive-sdd/workflow/tracker/) maps them. Other trackers have no adapter yet.
 - **Human-judgment boundaries:** the agent stops and asks instead of deciding scope reductions, delegations, Large merges or new product decisions ([core.md](adaptive-sdd/methodology/core.md)).
