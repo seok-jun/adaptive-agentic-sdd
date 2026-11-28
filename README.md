@@ -8,7 +8,7 @@ Your AI coding agent (Claude Code or Codex) grades every change by risk first, t
 
 **English** | [한국어](ko/README.md)
 
-> **Stable: [v1.2.0](https://github.com/seok-jun/adaptive-agentic-sdd/releases/tag/v1.2.0).** For existing codebases. Its effect on outcomes, rework or cost has not been measured yet; see [Status and evidence](#status-and-evidence).
+> **Stable: [v1.3.0](https://github.com/seok-jun/adaptive-agentic-sdd/releases/tag/v1.3.0).** For existing codebases. Its effect on outcomes, rework or cost has not been measured yet; see [Status and evidence](#status-and-evidence).
 
 **[Quick start](#quick-start) · [How depth scales](#how-depth-scales) · [What you get](#what-you-get) · [Evidence](#status-and-evidence)**
 
@@ -26,14 +26,14 @@ flowchart LR
 ### Try it in a minute
 
 ```bash
-git clone --branch v1.2.0 https://github.com/seok-jun/adaptive-agentic-sdd
+git clone --branch v1.3.0 https://github.com/seok-jun/adaptive-agentic-sdd
 python3 adaptive-agentic-sdd/try/setup.py
 ```
 
 On Windows, use `python` (`python3` there often opens the Microsoft Store):
 
 ```powershell
-git clone --branch v1.2.0 https://github.com/seok-jun/adaptive-agentic-sdd
+git clone --branch v1.3.0 https://github.com/seok-jun/adaptive-agentic-sdd
 python adaptive-agentic-sdd/try/setup.py
 ```
 
@@ -48,11 +48,11 @@ Shortened from two real Codex runs; see the [run record and its limits](docs/eva
 **1. Paste this into Claude Code or Codex, opened in your project:**
 
 ```text
-Read https://github.com/seok-jun/adaptive-agentic-sdd/blob/v1.2.0/docs/customization.md
+Read https://github.com/seok-jun/adaptive-agentic-sdd/blob/v1.3.0/docs/customization.md
 and help me adopt Adaptive SDD for this project. Ask me before each write.
 ```
 
-This stable release includes the design review changes, project adoption examples, measurement principles and domain-map closing rules. [v1.2.0 release notes](docs/releases/1.2.0.md)
+This release adds an offline observation dashboard and documents workflow entry and SDD storage for new projects. [v1.3.0](docs/releases/1.3.0.md)
 
 The agent walks you through the [adoption guide](docs/customization.md). It is agent-assisted setup, not an unattended installer. Requires Python 3.8+ and Git 2.36+.
 
@@ -186,12 +186,13 @@ The full history of checks and reviews is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Versions
 
+- This release adds an offline observation dashboard and documents workflow entry and SDD storage for new projects. [v1.3.0](docs/releases/1.3.0.md)
 - Minor 1.2.0 updates design review, measurement and completion rules. Existing projects choose which changes to bring into W. [Release notes](docs/releases/1.2.0.md)
 - Minor 1.1.0 makes Small keep Medium's safeguards with Trivial's paperwork: a fixed reading set and three normal records. It also aligns the workflow docs with external adoption and includes first-use fixes. See [release record](docs/releases/1.1.0.md). Existing project workflows are not automatically updated.
 - Patch 1.0.2 adds the one-command try sandbox, the README quick start and demo, issue forms, and keeps Claude Code session records in eval runners; the distribution is unchanged from 1.0.1. See [release record](docs/releases/1.0.2.md).
 - Patch 1.0.1 adds a compact Trivial/Small route and explicit scratch/output boundaries. See [patch verification and limits](docs/releases/1.0.1.md). Existing project workflows are not automatically updated.
 - Version 1.0 adopts the project-owned external W and explicit task activation model prepared in preview.8. See the [release notes and verification](docs/releases/1.0.0.md); historical evaluations do not validate the new activation path.
-- The stable tag is `v1.2.0`; earlier previews use `v1.0.0-preview.N`. Published tags are never moved; fixes come as new version tags. Legacy installations pin a copy by tag, commit SHA and manifest hash; external adoption pins the selected project W commit.
+- The stable tag is `v1.3.0`; earlier previews use `v1.0.0-preview.N`. Published tags are never moved; fixes come as new version tags. Legacy installations pin a copy by tag, commit SHA and manifest hash; external adoption pins the selected project W commit.
 - Project W evolves under project authority. M updates are optional; do not overwrite customized W. Legacy installations use their own [migration/upgrade guide](docs/legacy-installation.md#upgrading).
 - The earlier v0.2 methodology is preserved at tag [`v0.2.0`](https://github.com/seok-jun/adaptive-agentic-sdd/tree/v0.2.0). v1 is not an automatic upgrade from v0.2.
 

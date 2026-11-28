@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — 2026-11-28
+
+- Add optional observation collection, reporting and an offline dashboard (#25). Document workflow entry and SDD storage for new projects (#26). [English release notes](docs/releases/1.3.0.md) · [한국어 릴리스 노트](ko/docs/releases/1.3.0.md).
+
 ## 1.2.0 — 2026-11-28
 
 - Clarify design blockers, recovery handoffs and when a decision is due. Add three optional adoption examples, versioned measurement guidance and domain-map completion rules (PRs #20–#23). [English release notes](docs/releases/1.2.0.md) · [한국어 릴리스 노트](ko/docs/releases/1.2.0.md).

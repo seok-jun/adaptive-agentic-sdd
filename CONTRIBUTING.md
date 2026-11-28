@@ -1,6 +1,6 @@
 # Contributing
 
-Adaptive Agentic SDD is a working methodology. For the 1.2.0 stable release and its verification scope, see [the release record](docs/releases/1.2.0.md).
+Adaptive Agentic SDD is a working methodology. For the 1.3.0 stable release and its verification scope, see [the release record](docs/releases/1.3.0.md).
 
 Contributions are most useful with operational evidence:
 
