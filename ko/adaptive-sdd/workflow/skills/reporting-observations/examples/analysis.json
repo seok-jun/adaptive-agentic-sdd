@@ -171,7 +171,12 @@
     "support": "criteria-check",
     "request_type": "review",
     "model": "model-A",
-    "cost_microusd": 2300
+    "cost_microusd": 2300,
+    "input_tokens": 580,
+    "output_tokens": 130,
+    "cache_read_tokens": 100,
+    "reasoning_tokens": 20,
+    "support_result": "conflict-found"
   },
   {
     "id": "run-10",
@@ -194,7 +199,9 @@
     "support": "criteria-check",
     "request_type": "review",
     "model": "model-A",
-    "cost_microusd": 1750
+    "cost_microusd": 1750,
+    "input_tokens": 420,
+    "cache_read_tokens": 0
   },
   {
     "id": "run-11",

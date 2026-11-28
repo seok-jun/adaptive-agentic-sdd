@@ -63,5 +63,14 @@
   "parent": "Previous attempt",
   "changeRef": "Revision evidence",
   "reason": "Retry or rework reason",
-  "resolved": "Confirmed resolutions"
+  "resolved": "Confirmed resolutions",
+  "breakdown": "Token measurement coverage",
+  "tokenNote": "Counters are measured independently. Cache and reasoning tokens can overlap other counters and are never added together.",
+  "input_tokens": "Input",
+  "output_tokens": "Output",
+  "cache_read_tokens": "Cache reads",
+  "cache_write_tokens": "Cache writes",
+  "reasoning_tokens": "Reasoning",
+  "supportResults": "Outcomes for selected supports (measured / selected)",
+  "supportResult": "Support outcome"
 }

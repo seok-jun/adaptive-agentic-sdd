@@ -63,5 +63,14 @@
   "parent": "선행 시도",
   "changeRef": "개정 근거",
   "reason": "재시도·재작업 사유",
-  "resolved": "확인된 해결 근거"
+  "resolved": "확인된 해결 근거",
+  "breakdown": "세부 토큰 측정 범위",
+  "tokenNote": "각 카운터는 독립 집계입니다. 캐시·추론 토큰이 다른 값에 포함될 수 있어 서로 더하지 않습니다.",
+  "input_tokens": "입력",
+  "output_tokens": "출력",
+  "cache_read_tokens": "캐시 읽기",
+  "cache_write_tokens": "캐시 쓰기",
+  "reasoning_tokens": "추론",
+  "supportResults": "선택한 보조의 관측 결과 (결과 측정 / 보조 선택)",
+  "supportResult": "보조 결과"
 }

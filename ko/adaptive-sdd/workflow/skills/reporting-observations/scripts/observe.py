@@ -10,8 +10,9 @@ from pathlib import Path
 
 KEYS = {"id", "task", "source", "revision", "stage", "scope", "result"}
 ALIAS = re.compile(r"[A-Za-z0-9][A-Za-z0-9.-]{0,79}")
-COUNTERS = {"elapsed_ms", "total_tokens", "cost_microusd"}
-OPTIONAL = {"retry_of", "case_id", "request_type", "support", "model", "change_ref", "rework_of", "retry_reason"}
+COUNTERS = {"elapsed_ms", "total_tokens", "cost_microusd", "input_tokens", "output_tokens",
+            "cache_read_tokens", "cache_write_tokens", "reasoning_tokens"}
+OPTIONAL = {"retry_of", "case_id", "request_type", "support", "model", "change_ref", "rework_of", "retry_reason", "support_result"}
 RESULTS = {"passed", "failed", "unconfirmed"}
 
 def unique_keys(pairs):
@@ -53,6 +54,8 @@ def collect(paths):
                             or ("origin" in finding) != ("basis" in finding)
                             or not all(isinstance(v, str) and ALIAS.fullmatch(v) for v in finding.values())):
                         raise ValueError(f"row {number}: invalid finding or missing origin basis")
+            if "support_result" in row and "support" not in row:
+                raise ValueError(f"row {number}: support_result requires a selected support")
             if "retry_reason" in row and not ("retry_of" in row or "rework_of" in row):
                 raise ValueError(f"row {number}: reason requires a retry or rework reference")
             if "resolves" in row:

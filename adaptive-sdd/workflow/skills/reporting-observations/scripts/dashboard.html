@@ -298,6 +298,27 @@ function overview(rows, problems) {
     ),
   );
   view.append(cost);
+  const counters = ["input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "reasoning_tokens"];
+  if (rows.some(r => counters.some(key => key in r))) {
+    const coverage = panel(w.breakdown);
+    coverage.append(el("p", w.tokenNote, "muted"));
+    const groups = group(rows, r => [r.scope, r.revision, r.stage, r.model || "—"].join("/"));
+    coverage.append(table([w.kind,w.rev,w.stage,w.model,...counters.map(k=>w[k])],
+      Array.from(groups, ([key, rs]) => [...key.split("/"),...counters.map(k=>measure(rs,k))])));
+    view.append(coverage);
+  }
+  const supports = group(rows.filter(r => r.support), r => [r.scope,r.revision,r.stage,r.support].join("/"));
+  if (supports.size) {
+    const panelNode = panel(w.supportResults);
+    for (const [key, rs] of supports) {
+      const scored = rs.filter(r => r.support_result);
+      const counts = Array.from(group(scored, r => r.support_result), ([value, attempts]) => value+" × "+attempts.length);
+      const summary = key.split("/").join(" · ")+" — "+(counts.join(", ") || "—")+" ("+scored.length+"/"+rs.length+")";
+      panelNode.append(detail(summary,table([w.attempt,w.supportResult,w.source],
+        rs.map(r=>[r.id,r.support_result || w.unknown,r.source]))));
+    }
+    view.append(panelNode);
+  }
 }
 function patterns(rows, problems) {
   const box = panel(w.patterns);

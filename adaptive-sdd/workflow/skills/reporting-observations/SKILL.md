@@ -46,6 +46,8 @@ Supply these optional fields only from direct evidence. Identifiers use the same
 | resolves | Array of references with attempt and problem identifying the detection. Include only on evidenced resolution; the current attempt's source is its evidence. |
 | case_id | A shared case alias on the **initial assessment** of equivalent inputs, criteria and measurement conditions. Omit when equivalence is unknown. Retries are excluded from revision comparisons. |
 | request_type, model, support, change_ref | Request type, model with consistent provenance, applied support, and revision change evidence alias. |
+| input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, reasoning_tokens | Independently reported nonnegative integers. Compare consistent definitions. Overlapping counters cannot reconstruct total tokens. |
+| support_result | Outcome alias for a selected support. The denominator covers only attempts selecting that support at the same stage, revision and scope. Missing outcomes remain unmeasured. |
 | cost_microusd | Nonnegative integer millionths of one US dollar reported for this attempt. Aggregate only consistent billing definitions. Keep estimates and billed charges separate. |
 
 Leave both revisions in the filter to compare matched cases within the same task, stage and scope. Only a unique confirmed result on each side yields a change. A difference alone cannot establish a methodology effect. Markdown is a frozen summary; the offline HTML provides filtering and tracing.
